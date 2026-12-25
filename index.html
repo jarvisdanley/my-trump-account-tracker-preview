@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My Trump Account Tracker</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --navy:#04264f; --ocean:#063f8a; --water:#1b60b3; --blue:#0b57b0;
+  --sky:#6cc8f8; --aqua:#a4f1ee; --shallow:#def5f8; --apricot:#ffc7a1;
+  --ink:#0a2547; --paper:#fff;
+  --edge:max(20px,(100vw - 1240px)/2); --bar:60px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:calc(var(--bar) + 16px);background:var(--ocean)}
+body{font:400 19px/1.5 -apple-system,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--navy);color:#fff}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+header :focus-visible,#hero :focus-visible,.grown :focus-visible,footer :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:20px;top:-80px;background:#fff;padding:10px 14px;z-index:9}
+.skip:focus{top:6px}
+h1,h2{font-weight:700;letter-spacing:-.038em;text-wrap:balance}
+h1{font-size:clamp(46px,6.5vw,96px);line-height:1}
+html[lang=es] h1{font-size:clamp(42px,5.5vw,80px)}
+h2{font-size:clamp(38px,4.6vw,64px);line-height:1.02}
+
+/* Header */
+header{position:sticky;top:0;z-index:5;background:var(--ocean);color:#fff}
+.bar{display:flex;align-items:center;height:var(--bar);font-size:17px;padding-inline:var(--edge)}
+.name{font-weight:700;text-decoration:none;white-space:nowrap;margin-right:auto;line-height:44px}
+nav{display:flex;gap:32px;margin-right:32px}
+nav a{text-decoration:none;line-height:44px;min-width:44px}
+nav a:hover{text-decoration:underline}
+.lang{display:flex;gap:4px}
+.lang button,.menu{height:44px;padding:0 8px;min-width:44px}
+.lang button:hover,.menu:hover{text-decoration:underline;text-underline-offset:.2em}
+.lang [aria-pressed=true]{font-weight:700}
+.menu{display:none}
+
+/* Hero: the tracker is the hero */
+#hero{background:var(--ocean);color:#fff;overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:24px 56px;align-items:end;padding:34px var(--edge) 22px}
+.top .lead{font-size:21px;line-height:1.4;margin-top:16px;max-width:27em;text-wrap:balance}
+.plans{border:0;padding:4px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--water);border-radius:18px}
+.plans label{position:relative;cursor:pointer}
+.plans input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.plans span{display:grid;place-items:center;text-align:center;min-height:46px;padding:4px 8px;font-size:17px;line-height:1.15;font-weight:600;border-radius:14px}
+.plans label:hover input:not(:checked)+span{background:var(--blue)}
+.plans input:checked+span{background:#fff;color:var(--navy)}
+.plans input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.big small{font-size:.44em;letter-spacing:-.03em}
+.what{margin-top:12px;font-size:17px;line-height:1.4;min-height:1.4em}
+
+.stage{position:relative;height:clamp(390px,100svh - 474px,600px);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:0}
+.stage.held{cursor:grabbing}
+.layer{position:absolute;inset:0;color:#fff;pointer-events:none;overflow:hidden}
+.layer svg{position:absolute;inset:0;width:100%;height:100%}
+.layer text{font-size:15px;font-weight:500;fill:currentColor}
+.layer .strong{font-size:17px;font-weight:700}
+#lit{color:var(--navy);background:linear-gradient(#b9f7f1,#7fdcf6 46%,#4fb2f1)}
+.read{position:absolute;left:max(var(--edge),88px);bottom:58px;right:20px}
+.big{font-size:calc(clamp(84px,min(14.4vw,21svh),212px)*var(--fit,1));line-height:.86;font-weight:700;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:-.035em}
+.say{margin-top:28px;font-size:21px;line-height:1.35;font-weight:500}
+.say b{font-weight:700}
+.three{position:absolute;left:max(var(--edge),88px);top:14px;display:flex;gap:44px;font-size:17px;line-height:1.3;font-weight:500}
+.three b{display:block;font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#beam{position:absolute;left:-1px;top:0;width:2px;background:#fff;pointer-events:none;will-change:transform}
+#knob{position:absolute;left:-17px;top:-17px;width:34px;height:34px;pointer-events:none;will-change:transform}
+#knob::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 5px 16px rgb(3 27 60/.45);transition:background .3s,scale .25s}
+.quest #knob::before{background:var(--apricot)}
+.held #knob::before{scale:1.22}
+.stage:focus-visible #knob::before{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 4px var(--navy)}
+#date{position:absolute;left:0;top:0;font-size:17px;line-height:22px;font-weight:700;white-space:nowrap;pointer-events:none}
+.strip{display:flex;justify-content:space-between;gap:4px 32px;padding:10px var(--edge) 20px;font-size:17px;line-height:1.4}
+#hint{font-weight:700}
+.strip .example{padding-top:0}
+.strip+.strip{padding-top:0;margin-top:-10px}
+
+
+/* What was put in: filled cards are in accounts, the outlined card is a promise */
+#learn{scroll-margin-top:0;padding:clamp(72px,8vw,120px) 16px 0;max-width:1720px;margin-inline:auto}
+#learn>h2,#learn>.intro{padding-inline:clamp(4px,3.4vw,52px)}
+.intro{margin-top:18px;font-size:21px;line-height:1.4;max-width:46em}
+.groups{display:grid;gap:16px;margin-top:clamp(28px,3.4vw,48px)}
+.group{border-radius:32px;padding:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:3fr 9fr;gap:32px 48px}
+.group h3{font-size:clamp(32px,3vw,44px);line-height:1.05;letter-spacing:-.035em}
+.group h3+p{margin-top:12px;max-width:22em}
+.cash{background:var(--blue);color:#fff}
+.stock{background:var(--aqua);color:var(--navy)}
+.promised{border:2px dashed var(--water);color:var(--ink)}
+.gives{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px;align-items:start}
+.gives li{overflow-wrap:break-word;max-width:27em}
+.gives .amt{font-size:clamp(46px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.promised .amt{font-size:36px;letter-spacing:-.035em}
+.gives h4{font-size:23px;line-height:1.25;letter-spacing:-.015em;margin-top:8px}
+.worth{font-weight:600;margin-top:4px}
+.whom{margin-top:8px}
+.gives p,.gives a,.gives summary{font-size:18px;line-height:1.42}
+.gives .amt{font-size:clamp(46px,4.4vw,64px);line-height:1}
+.promised .gives .amt{font-size:36px}
+.gives .where{display:inline-block;margin-top:12px;font-weight:700;font-size:17px;line-height:1.3}
+.where.yes{padding:6px 14px;border-radius:16px;background:#fff;color:var(--navy)}
+.src{display:flex;align-items:center;min-height:44px;margin-top:6px}
+.gives details{border:0}
+.gives summary{min-height:44px;padding:0;justify-content:flex-start;gap:12px;font-weight:600;letter-spacing:0}
+.gives summary:hover{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.gives summary::after{width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat}
+.gives details[open] summary::after{background-size:14px 2px,0 0}
+.cash :focus-visible,.sum :focus-visible{outline-color:#fff}
+.sum{background:var(--navy);color:#fff;border-radius:32px;margin-top:16px;padding:clamp(26px,3.4vw,52px)}
+.sum h3{font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.03em}
+.eq{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px 40px;margin-top:30px}
+.eq div{font-size:21px;line-height:1.3;font-weight:600}
+.eq b{display:block;font-size:clamp(44px,5.4vw,88px);line-height:1;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-bottom:8px;white-space:nowrap}
+.eq span{display:block;font-size:18px;font-weight:400;margin-top:4px;max-width:20em}
+.sum .foot{display:grid;grid-template-columns:1fr auto;gap:12px 48px;align-items:end;margin-top:30px;padding-top:22px;border-top:2px solid rgb(255 255 255/.3)}
+.foot p{max-width:48em}
+.foot a{line-height:44px;font-weight:600}
+#more-gifts{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-top:16px;min-height:72px;padding:14px 24px;border-radius:32px;background:var(--shallow);font-size:21px;line-height:1.25;font-weight:700}
+#more-gifts:hover{background:var(--aqua)}
+#more-gifts::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 18px no-repeat}
+#more-gifts[aria-expanded=true]::after{background-size:18px 3px,0 0}
+#local{margin-top:16px}
+#local .amt{font-size:36px}
+
+/* 18 years */
+.tiles{padding:16px;max-width:1720px;margin-inline:auto}
+.tile{border-radius:32px;padding:clamp(28px,3.4vw,52px);overflow:hidden;scroll-margin-top:calc(var(--bar) + 16px);display:grid;grid-template-columns:5fr 6fr;gap:28px 64px;align-items:center}
+.tile p{text-wrap:pretty}
+.time{background:var(--sky);color:var(--navy)}
+.time h2+p{margin-top:18px;max-width:30em}
+.ends{font-size:17px;font-weight:700}
+.ends:last-of-type{text-align:right}
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.years button{position:relative;height:clamp(48px,6.4vw,104px);width:100%;background:#c6ebfd;border-radius:12px;overflow:hidden;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s}
+.years button:hover{background:#e6f7ff}
+.years button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 3px var(--navy)}
+.years i{position:absolute;inset:0 auto 0 0;background:var(--ocean)}
+.years em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal}
+.years em.on{color:#fff}
+#yearSay{margin-top:18px;font-weight:600;min-height:3em}
+
+/* Families: the side you choose opens up */
+#families{padding:clamp(72px,8vw,120px) 16px 16px;max-width:1720px;margin-inline:auto}
+#families h2{padding-inline:clamp(4px,3.4vw,52px)}
+.doors{display:flex;gap:16px;margin-top:clamp(28px,3.4vw,48px)}
+.door{position:relative;flex:1 1 0;min-width:0;min-height:520px;border-radius:32px;padding:clamp(24px,3.4vw,52px);overflow:hidden;transition:flex-grow .7s cubic-bezier(.16,1,.3,1)}
+.door.open{flex-grow:2.9}
+.tease{position:absolute;left:clamp(24px,3.4vw,52px);right:24px;bottom:clamp(24px,3.4vw,48px);font-size:21px;line-height:1.35;font-weight:500}
+.open .tease{display:none}
+.child{background:var(--apricot)}
+.grown{background:var(--ocean);color:#fff}
+.door>button{font-size:clamp(32px,4vw,56px);line-height:1.04;font-weight:700;letter-spacing:-.035em;text-align:left;min-height:44px}
+.door:not(.open)>button::after{content:"";position:absolute;inset:0}
+.door:not(.open):hover>button{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
+.panel{width:min(760px,calc(100vw - 96px));margin-top:28px;font-size:23px;line-height:1.45}
+.child .panel p:first-child{font-size:30px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.panel p+p{margin-top:16px}
+.act{display:inline-block;margin-top:26px;min-height:52px;padding:13px 26px;border-radius:26px;font-size:19px;line-height:26px;font-weight:700;text-decoration:none;text-align:left;background:var(--navy);color:#fff}
+.act:hover{background:var(--ocean)}
+.grown .act{background:#fff;color:var(--navy)}
+.grown .act:hover{background:var(--aqua)}
+
+/* Questions */
+#questions{margin-top:clamp(56px,7vw,104px);background:var(--shallow);padding:clamp(72px,8vw,120px) var(--edge);display:grid;grid-template-columns:4fr 7fr;gap:32px 64px;align-items:start}
+.official{margin-top:16px}
+.official a{display:inline-block;padding:10px 0;font-weight:600}
+details{border-bottom:2px solid #a9d6e2}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:84px;padding:14px 0;font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.015em;cursor:pointer;list-style:none}
+details:first-child summary{padding-top:4px;min-height:74px}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--blue)}
+summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(var(--blue),var(--blue)) center/20px 3px no-repeat,linear-gradient(var(--blue),var(--blue)) center/3px 20px no-repeat}
+details[open] summary::after{background-size:20px 3px,0 0}
+.a{padding:0 40px 28px 0;max-width:36em}
+.a p+p{margin-top:8px}
+
+footer{background:var(--ocean);color:#fff;padding:48px var(--edge) 56px;font-size:17px}
+footer p{max-width:46em}
+footer p+p{margin-top:4px}
+.more{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:16px}
+.more button{height:44px;min-width:44px;text-align:left}
+.more button:hover{text-decoration:underline;text-underline-offset:.2em}
+
+@media (max-width:1180px){.gives{grid-template-columns:repeat(2,minmax(0,1fr))}.three{gap:28px}.three b{font-size:38px}}
+@media (max-width:1300px){.panel{width:auto}}
+@media (max-width:980px){
+  .top{grid-template-columns:1fr;gap:18px;padding-top:24px}
+  .tile{grid-template-columns:1fr}
+  .years button{height:clamp(48px,11vw,92px)}
+  .group{grid-template-columns:1fr}
+  .eq{grid-template-columns:1fr;gap:22px}
+  .sum .foot{grid-template-columns:1fr}
+  #questions{grid-template-columns:1fr}
+  .stage{height:clamp(390px,100svh - 520px,560px)}
+}
+@media (max-width:860px){
+  .menu{display:block;padding-right:0}
+  .lang [aria-pressed=true]{display:none}
+  nav{display:none;position:absolute;left:0;right:0;top:var(--bar);margin:0;gap:0;flex-direction:column;background:var(--ocean);padding:4px var(--edge) 20px;box-shadow:0 24px 32px rgb(3 27 60/.3)}
+  .open nav{display:flex}
+  nav a{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:58px}
+}
+@media (max-width:640px){
+  :root{--bar:56px}
+  .top{padding-top:14px;padding-bottom:6px;gap:14px}
+  .top .lead{font-size:18px;margin-top:10px;line-height:1.35}
+  .plans span{min-height:44px}
+  .what{margin-top:8px;min-height:2.8em}
+  .stage{height:clamp(370px,100svh - 428px,480px)}
+  .read,.three{left:76px}
+  .read{bottom:48px;right:42px}
+  .big{font-size:calc(min(84px,20.5vw)*var(--fit,1))}
+  .say{font-size:17px;margin-top:16px;min-height:2.7em}
+  .three{display:grid;gap:4px;top:4px;font-size:17px}
+  .three p{display:flex;gap:10px;align-items:baseline;flex-direction:row-reverse;justify-content:flex-end}
+  .three b{font-size:26px;min-width:5em}
+  .three.long b{font-size:20px}
+  .strip{display:block;padding-bottom:28px}
+  .strip p+p{margin-top:4px}
+  .tiles{padding:10px}
+  .tile,.door{border-radius:26px;padding:26px 22px}
+  #learn{padding:72px 10px 0}
+  #learn>h2,#learn>.intro{padding-inline:12px}
+  .groups{gap:10px}
+  .gives{grid-template-columns:1fr;gap:26px}
+  .gives li+li{border-top:2px solid rgb(255 255 255/.35);padding-top:26px}
+  .stock li+li{border-color:rgb(4 38 79/.22)}
+  .promised li+li{border-top:2px dashed #a9c6e6}
+  .group,.sum{border-radius:26px;padding:26px 22px}
+  .sum,#more-gifts,#local{margin-top:10px}
+  #families{padding:72px 10px 10px}
+  #families h2{padding-inline:12px}
+  .doors{flex-direction:column;gap:10px}
+  .door{flex:none;min-height:0}
+  .door:not(.open){min-height:112px}
+  .tease{position:static;margin-top:8px;font-size:18px}
+  .child .panel p:first-child{font-size:24px}
+  .panel{width:auto;font-size:21px;margin-top:20px}
+  .years{gap:6px}
+  .a{padding-right:0}
+  summary{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.plans input:checked+span,.years [aria-pressed=true]{outline:3px solid}}
+@media (max-width:480px){
+  .name{white-space:normal;max-width:9em;font-size:17px;line-height:1.15;min-height:44px;display:flex;align-items:center}
+  .lang button,.menu{flex:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to the page</a>
+
+<header id="header">
+  <div class="bar">
+    <a class="name" href="#hero" data-t="name">My Trump Account Tracker</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#tracker" data-t="n1">Tracker</a>
+      <a href="#learn" data-t="n2">Learn</a>
+      <a href="#families" data-t="n3">Families</a>
+      <a href="#questions" data-t="n4">Questions</a>
+    </nav>
+    <div class="lang">
+      <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" lang="es" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline:0">
+  <section id="hero">
+    <div class="top">
+      <div>
+        <h1 data-t="h1">See how a gift grows.</h1>
+        <p class="lead" data-t="lead">Follow three ways to save in a Trump Account, from day one to age 18.</p>
+      </div>
+      <div id="tracker">
+        <h2 class="sr" data-t="n1">Tracker</h2>
+        <fieldset class="plans" id="plans">
+          <legend class="sr" data-t="choose">Choose a plan</legend>
+          <label><input type="radio" name="plan" value="0" checked><span data-t="p0">Starter gifts</span></label>
+          <label><input type="radio" name="plan" value="1"><span data-t="p1">Holiday gifts</span></label>
+          <label><input type="radio" name="plan" value="2"><span data-t="p2">Yearly maximum</span></label>
+          <label><input type="radio" name="plan" value="3"><span data-t="all">Compare all three</span></label>
+        </fieldset>
+        <p class="what" id="what"></p>
+      </div>
+    </div>
+    <div class="stage" id="stage" role="slider" tabindex="0" aria-valuemin="0">
+      <div class="layer" id="base"></div>
+      <div class="layer" id="lit"></div>
+      <i id="beam"></i><i id="knob"></i><span id="date"></span>
+    </div>
+    <div class="strip">
+      <p id="hint"></p>
+      <p id="scale"></p>
+      <p id="asof"></p>
+    </div>
+    <div class="strip">
+      <p data-t="example">Example: a child born in 2026, with an account open from the start and claimed by December 17, 2026. This is a model, never a real child's account.</p>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </section>
+
+  <section id="learn">
+    <h2 data-t="learnH">What was put in</h2>
+    <p class="intro" data-t="learnP">Gifts per child, from public announcements. Each one has its own rules, so no child gets them all.</p>
+    <div class="groups" id="national"></div>
+    <div class="sum" id="sum">
+      <h3 id="sumH"></h3>
+      <div class="eq" id="eq"></div>
+      <div class="foot">
+        <p id="now"></p>
+        <a href="#tracker" data-t="other">Choose another plan</a>
+      </div>
+    </div>
+    <button type="button" id="more-gifts" aria-expanded="false" aria-controls="local"></button>
+    <div class="groups" id="local" hidden></div>
+  </section>
+
+  <div class="tiles">
+    <section class="tile time" id="time">
+      <div>
+        <h2 data-t="timeH">18 years is a long time.</h2>
+        <p data-t="timeP">Each box is one year. The blue part is how far we are. The rest is empty because nobody knows it yet.</p>
+        <p id="yearSay" aria-live="polite"></p>
+      </div>
+      <div>
+        <p class="ends" data-t="day1">Day one</p>
+        <div class="years" id="years" role="group"></div>
+        <p class="ends" data-t="age18">Age 18</p>
+      </div>
+    </section>
+  </div>
+
+  <section id="families">
+    <h2 data-t="famH">Who is looking?</h2>
+    <div class="doors" id="doors">
+      <div class="door child open">
+        <button type="button" aria-expanded="true" aria-controls="kid" data-t="kid">I'm a kid</button>
+        <p class="tease" data-t="kidT">How the market moves, in short words.</p>
+        <div class="panel" id="kid">
+          <p data-t="k1">Some kids start with $1,000 from the U.S. Treasury. The money goes into the market. Some also get shares, which are small pieces of a company.</p>
+          <p data-t="k2">The market moves up and down. When it goes up, the account has more. When it goes down, the account has less.</p>
+          <p data-t="k3">Your family can add gifts too. Then you wait and watch until you turn 18.</p>
+          <button type="button" class="act" id="find" data-t="k4">Can you find the lowest day?</button>
+        </div>
+      </div>
+      <div class="door grown">
+        <button type="button" aria-expanded="false" aria-controls="grown" data-t="grown">I'm a grown-up</button>
+        <p class="tease" data-t="grownT">What each plan adds, and who may be eligible.</p>
+        <div class="panel" id="grown" hidden>
+          <p data-t="g1">Every plan here has the $1,000 Treasury deposit and two donated SpaceX shares. One plan adds nothing more. One adds $200 a year in holiday gifts. One adds $5,000 a year, the current limit.</p>
+          <p data-t="g3">Children born from 2025 through 2028 may be eligible for the $1,000. Other rules apply.</p>
+          <a class="act" href="https://www.irs.gov/instructions/i4547" data-t="irs">Read the IRS rules</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div>
+      <h2 data-t="n4">Questions</h2>
+      <p class="official"><a href="https://trumpaccounts.gov/" data-t="gov">Visit the official Trump Accounts site</a></p>
+    </div>
+    <div>
+      <details><summary data-t="q1">Who can get the $1,000?</summary><div class="a" data-t="a1"><p>Children born from 2025 through 2028 may be eligible. Other rules apply. <a href="https://www.irs.gov/instructions/i4547">Read the IRS rules</a>.</p></div></details>
+      <details><summary data-t="q2">What are the three plans?</summary><div class="a" data-t="a2"><p>Starter gifts is $1,000 from the U.S. Treasury and two SpaceX shares, one from SpaceX and one from Elon Musk.</p><p>Holiday gifts adds $100 on July 4 and $100 at Christmas.</p><p>Yearly maximum adds $2,500 on each of those dates. That matches the current limit of $5,000 a year.</p></div></details>
+      <details><summary data-t="q3">When do the gifts go in?</summary><div class="a" data-t="a3"><p>If the market is closed on the day of a gift, the gift goes in at the next market close.</p><p>The July 4, 2026 gifts go in on July 6. The SpaceX shares go in on December 21. The Christmas 2026 gift goes in on December 28.</p></div></details>
+      <details><summary data-t="q4">Are these numbers real?</summary><div class="a" data-t="a4"><p>The closing prices are real. The account is a model of one example child, and no real child's account is shown. Past prices do not predict results.</p></div></details>
+      <details><summary data-t="q5">How is the value worked out?</summary><div class="a" data-t="a5"><p>Cash is invested in SPYM, a fund that follows the S&amp;P 500. It is <a href="https://home.treasury.gov/news/press-releases/sb0551">the default Trump Accounts fund</a>. Its dividends buy more of the fund on the ex-dividend date. The fund's fee is already in its price.</p><p>Donated shares stay as shares and use the SpaceX (SPCX) closing price.</p><p>Closing prices come from Yahoo Finance and are checked against Stock Analysis.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-t="f1">My Trump Account Tracker is an independent educational project. It is not affiliated with any government program.</p>
+  <p data-t="f2">The tracker is a model that uses real closing prices. Past prices do not predict results.</p>
+  <p data-t="f3">This is a preview. It has not launched yet.</p>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+// Both are filled in by scripts/update.py. Money is in cents.
+const D = {"start":"2026-07-06","asof":"2026-12-24","days":[[0,100000,110000,350000],[1,99514,109465,348298],[2,99197,109117,347190],[3,100045,110050,350158],[4,100475,110522,351662],[7,99717,109689,349011],[8,100079,110087,350277],[9,100464,110510,351623],[10,99932,109925,349763],[11,98926,108818,346240],[14,98790,108669,345765],[15,99604,109565,348615],[16,99480,109428,348179],[17,98281,108109,343984],[18,98338,108171,344182],[21,98372,108209,344301],[22,98598,108458,345092],[23,97173,106890,340105],[24,98733,108607,345567],[25,99401,109341,347902],[28,100859,110945,353008],[29,102669,112936,359341],[30,102465,112712,358628],[31,102307,112538,358074],[32,102918,113209,360211],[35,102906,113197,360172],[36,102556,112811,358945],[37,102838,113122,359934],[38,103540,113893,362388],[39,103347,113682,361715],[42,102861,113147,360014],[43,102160,112376,357560],[44,102386,112625,358351],[45,101527,111679,355343],[46,101922,112115,356728],[49,101640,111804,355739],[50,101945,112140,356808],[51,101968,112164,356887],[52,102624,112886,359182],[53,102420,112662,358470],[56,102092,112301,357322],[57,101380,111518,354829],[58,101855,112040,356491],[59,102918,113209,360211],[60,102533,112786,358866],[64,101968,112164,356887],[65,101493,111642,355224],[66,100882,110970,353087],[67,101729,111902,356052],[70,101276,111403,354465],[71,100822,110904,352877],[72,100380,110418,351329],[73,101536,111690,355377],[74,101638,111802,355734],[77,103214,113536,361251],[78,103203,113523,361211],[79,102466,112713,358631],[80,102375,112613,358314],[81,102954,113249,360338],[84,102137,112351,357481],[85,101979,112176,356925],[86,101774,111952,356211],[87,101956,112151,356846],[88,102727,113000,359544],[91,103430,113773,362005],[92,103997,114397,363989],[93,103702,114072,362957],[94,103260,113586,361409],[95,103906,114297,363671],[98,103838,114222,363433],[99,103804,114184,363314],[100,102704,112975,359465],[101,102999,113299,360497],[102,101854,112039,356488],[105,102307,112538,358076],[106,102648,112912,359266],[107,103169,113486,361092],[108,101967,112164,356885],[109,101423,111565,354980],[112,102115,112326,357401],[113,102727,113000,359544],[114,103067,113374,360735],[115,102716,112987,359505],[116,100856,110942,352996],[119,100369,110405,351290],[120,100663,110730,352322],[121,102330,112563,358155],[122,97851,107636,342480],[123,98146,107961,343512],[126,100448,110493,351568],[127,100096,110106,350337],[128,101389,111528,354861],[129,101060,111166,353711],[130,100652,110717,352282],[133,98758,108634,345655],[134,97761,107537,342162],[135,97477,107225,341170],[136,95538,105092,334384],[137,92148,101363,322518],[140,96423,106065,337479],[141,95935,105529,335773],[142,95663,105229,334821],[144,97228,106951,340297],[147,97681,107449,341884],[148,98645,108510,345258],[149,98611,108472,345139],[150,98645,108510,345258],[151,97182,106901,340138],[154,96264,105890,336924],[155,96661,106327,338313],[156,96706,106377,338472],[157,93860,103246,328511],[158,94117,103528,329408],[161,93069,102376,325743],[162,91909,101099,321680],[163,92876,102164,325066],[164,95949,105544,335822],[165,97372,107109,340801],[168,128306,138102,373187],[169,127647,137404,371588],[170,129344,139180,375249],[171,130132,140042,377887]],"gifts":[{"day":0,"kind":"treasury","add":[100000,100000,100000]},{"day":0,"kind":"july4","add":[0,10000,250000]},{"day":168,"kind":"shares","add":[30354,30354,30354]}],"now":[{"put_in":130354,"market_change":-222,"value":130132,"fund_value":99102,"shares_value":31030,"treasury_in":100000,"family_in":0,"shares_in":30354},{"put_in":140354,"market_change":-312,"value":140042,"fund_value":109012,"shares_value":31030,"treasury_in":100000,"family_in":10000,"shares_in":30354},{"put_in":380354,"market_change":-2467,"value":377887,"fund_value":346857,"shares_value":31030,"treasury_in":100000,"family_in":250000,"shares_in":30354}],"prices":{"SPYM":8707,"SPCX":15515,"ANT":15705},"today":131030};
+const PEOPLE = [{"id":"us-treasury","name":"U.S. Treasury","group":"cash","scope":"national","per_child_cash":1000,"shares":null,"ticker":null,"birth_years":{"from":2025,"to":2028},"who_en":"U.S. citizens born from 2025 through 2028 who have a valid Social Security number.","who_es":"Ciudadanos de EE. UU. nacidos entre 2025 y 2028 que tienen un número de Seguro Social válido.","status_date":"2026-07-04","in_example":true,"sources":[{"label":"IRS: Trump Accounts","url":"https://www.irs.gov/trumpaccounts"},{"label":"Reuters, via KSL: first deposits, July 6, 2026","url":"https://www.ksl.com/article/51594474/trump-says-500000-children-receive-first-1000-trump-account-deposits"}],"verified_on":"2026-12-24","note_en":"The first deposits were made July 4, 2026. A parent or guardian must request it with Form 4547, even if the account was opened automatically.","note_es":"Los primeros depósitos se hicieron el 4 de julio de 2026. El padre, la madre o el tutor debe solicitarlo con el Formulario 4547, aunque la cuenta se haya abierto automáticamente."},{"id":"dell","name":"Michael and Susan Dell","group":"cash","scope":"national","per_child_cash":250,"shares":null,"ticker":null,"birth_years":{"from":2016,"to":2024},"who_en":"Children born from 2016 through 2024 in ZIP codes where the median family income is $117,300 or less, or living on military bases.","who_es":"Niños nacidos entre 2016 y 2024 en códigos postales con un ingreso familiar mediano de $117,300 o menos, o que viven en bases militares.","status_date":"2026-10-09","in_example":false,"sources":[{"label":"Invest America: Dell gift eligibility","url":"https://investamerica.org/check-dell-250-eligibility/"},{"label":"Michael and Susan Dell: 25 million children","url":"https://www.onedell.com/25-million-children-trump-accounts-dell-contribution/"}],"verified_on":"2026-12-24","note_en":"Deposits were made as of October 9, 2026, using addresses on file September 29. Some children in other ZIP codes also received it because their families signed up early. Money is also reserved for children in foster care, expected in 2027, with details still being decided.","note_es":"Los depósitos se completaron para el 9 de octubre de 2026, según las direcciones registradas el 29 de septiembre. Algunos niños de otros códigos postales también lo recibieron porque sus familias se inscribieron antes. También hay dinero reservado para niños en hogares de acogida, previsto para 2027, con detalles aún por definir."},{"id":"spacex","name":"SpaceX","group":"stock","scope":"national","per_child_cash":null,"shares":1,"ticker":"SPCX","birth_years":{"from":2009,"to":2026},"who_en":"Children born by December 31, 2026 whose account is claimed by December 2028.","who_es":"Niños nacidos hasta el 31 de diciembre de 2026 cuya cuenta se reclame a más tardar en diciembre de 2028.","status_date":"2026-12-21","in_example":true,"sources":[{"label":"TrumpAccounts.gov: December 21, 2026","url":"https://trumpaccounts.gov/news/trump-accounts-receive-spacex-shares-from-elon-musk/"},{"label":"SpaceX: December 21, 2026 release","url":"https://ir.spacex.com/updates/releases-details/2026/SpaceX-Shares-Now-in-the-Hands-of-9-2-Million-American-Children-2026-uB7Rhg_vGQ/"}],"verified_on":"2026-12-24","note_en":"The first round went to accounts claimed as of December 17, 2026. More rounds are planned, with no dates published. Shares must be deposited before the year the child turns 18, so a child born in 2009 must receive them by December 31, 2026.","note_es":"La primera ronda llegó a las cuentas reclamadas hasta el 17 de diciembre de 2026. Habrá más rondas, sin fechas publicadas. Las acciones deben depositarse antes del año en que el niño cumple 18, por lo que un niño nacido en 2009 debe recibirlas a más tardar el 31 de diciembre de 2026."},{"id":"elon-musk","name":"Elon Musk","group":"stock","scope":"national","per_child_cash":null,"shares":1,"ticker":"SPCX","birth_years":{"from":2009,"to":2026},"who_en":"The same children as the SpaceX gift: born by December 31, 2026, with an account claimed by December 2028.","who_es":"Los mismos niños que el regalo de SpaceX: nacidos hasta el 31 de diciembre de 2026, con una cuenta reclamada a más tardar en diciembre de 2028.","status_date":"2026-12-21","in_example":true,"sources":[{"label":"TrumpAccounts.gov: December 21, 2026","url":"https://trumpaccounts.gov/news/trump-accounts-receive-spacex-shares-from-elon-musk/"},{"label":"SpaceX: December 21, 2026 release","url":"https://ir.spacex.com/updates/releases-details/2026/SpaceX-Shares-Now-in-the-Hands-of-9-2-Million-American-Children-2026-uB7Rhg_vGQ/"}],"verified_on":"2026-12-24","note_en":"A personal gift, separate from the share given by SpaceX. The first round went to accounts claimed as of December 17, 2026.","note_es":"Es un regalo personal, aparte de la acción que da SpaceX. La primera ronda llegó a las cuentas reclamadas hasta el 17 de diciembre de 2026."},{"id":"shotwell","name":"Gwynne and Robert Shotwell","group":"stock","scope":"national","per_child_cash":null,"shares":1,"ticker":"SPCX","birth_years":{"from":2009,"to":2015},"who_en":"Children born from 2009 through 2015 in ZIP codes where the median family income is $57,000 or less, or too small to be reported.","who_es":"Niños nacidos entre 2009 y 2015 en códigos postales con un ingreso familiar mediano de $57,000 o menos, o donde no se publica ese dato.","status_date":"2026-12-14","in_example":false,"sources":[{"label":"TrumpAccounts.gov: December 14, 2026","url":"https://trumpaccounts.gov/news/trump-accounts-receive-first-spacex-shares/"},{"label":"Invest America: Shotwell gift eligibility","url":"https://investamerica.org/check-shotwell-spacex-share-eligibility/"}],"verified_on":"2026-12-24","note_en":"About 2 million accounts were in the first deposit. Shares are also reserved for some children near ZIP code 76538 in Texas and on overseas military bases.","note_es":"El primer depósito llegó a unos 2 millones de cuentas. También hay acciones reservadas para algunos niños cerca del código postal 76538 en Texas y en bases militares en el extranjero."},{"id":"brown-valentine","name":"Tom Brown and Michelle Valentine","group":"promised","scope":"national","per_child_cash":null,"shares":1,"ticker":"ANT","birth_years":{"from":2022,"to":2026},"who_en":"Children born from 2022 through 2026, through their Trump Accounts.","who_es":"Niños nacidos entre 2022 y 2026, a través de sus Cuentas Trump.","status_date":"2026-12-11","in_example":false,"sources":[{"label":"CNBC: December 11, 2026","url":"https://www.cnbc.com/2026/12/11/anthropic-trump-accounts.html"},{"label":"White House: December 21, 2026, lists the shares as pledged","url":"https://www.whitehouse.gov/releases/2026/12/trump-accounts-top-13-billion-as-president-trump-urges-parents-to-claim-their-childrens-accounts-today/"},{"label":"Business Insider: December 11, 2026","url":"https://www.businessinsider.com/anthropic-trump-accounts-tom-brown-donation-ai-2026-12"}],"verified_on":"2026-12-24","note_en":"Announced December 11, 2026. No deposit date has been published.","note_es":"Se anunció el 11 de diciembre de 2026. No se ha publicado una fecha de depósito."},{"id":"elon-musk-yearly","name":"Elon Musk (yearly share)","group":"promised","scope":"national","per_child_cash":null,"shares":1,"ticker":"SPCX","birth_years":null,"who_en":"Musk wrote \"all kids in America\"; no rules on who qualifies have been published.","who_es":"Musk escribió \"todos los niños de Estados Unidos\"; no se han publicado reglas sobre quién califica.","status_date":"2026-11-26","in_example":false,"sources":[{"label":"Fortune: November 28, 2026","url":"https://fortune.com/2026/11/28/elon-musk-spacex-shares-trump-accounts-dilution/"},{"label":"CNBC: December 7, 2026","url":"https://www.cnbc.com/2026/12/07/spacex-shares-trump-accounts.html"}],"verified_on":"2026-12-24","note_en":"One more SpaceX share each year. No start date, end date or delivery method has been published.","note_es":"Una acción más de SpaceX cada año. No se ha publicado fecha de inicio, fecha final ni forma de entrega.","name_es":"Elon Musk (acción anual)"},{"id":"slootman-montana","name":"Brenda and Frank Slootman","group":"cash","scope":"local","per_child_cash":1000,"shares":null,"ticker":null,"birth_years":{"from":2023,"to":2024},"who_en":"Montana children born in 2023 or 2024.","who_es":"Niños de Montana nacidos en 2023 o 2024.","status_date":"2026-11-19","in_example":false,"sources":[{"label":"TrumpAccounts.gov: November 19, 2026","url":"https://trumpaccounts.gov/news/trump-accounts-announces-slootman-family-donation-to-montana-children/"},{"label":"NBC Montana: November 19, 2026","url":"https://nbcmontana.com/news/local/bozeman-foundation-commits-22m-to-fund-1000-trump-accounts-for-22081-kids"}],"verified_on":"2026-12-24","note_en":"The Slootman Family Foundation said the money for 22,081 children was already deposited when it was announced.","note_es":"La Slootman Family Foundation dijo que el dinero para 22,081 niños ya estaba depositado cuando se anunció."},{"id":"gerstner-indiana","name":"Brad Gerstner Family Foundation","group":"cash","scope":"local","per_child_cash":250,"shares":null,"ticker":null,"birth_years":{"from":2023,"to":2024},"who_en":"Indiana children born in 2023 or 2024 in ZIP codes where the median family income is $150,000 or less, or is not reported.","who_es":"Niños de Indiana nacidos en 2023 o 2024 en códigos postales con un ingreso familiar mediano de $150,000 o menos, o donde no se publica ese dato.","status_date":"2026-10-13","in_example":false,"sources":[{"label":"Invest America: Gerstner gift eligibility","url":"https://investamerica.org/brad-gerstner-indiana-gift-eligibility/"}],"verified_on":"2026-12-24","note_en":"Deposits were made as of October 13, 2026.","note_es":"Los depósitos se completaron para el 13 de octubre de 2026."},{"id":"mehta-san-francisco","name":"Neil and Jash Mehta","group":"cash","scope":"local","per_child_cash":100,"shares":null,"ticker":null,"birth_years":{"from":2016,"to":2024},"who_en":"Children born from 2016 through 2024 who lived in San Francisco ZIP codes.","who_es":"Niños nacidos entre 2016 y 2024 que vivían en códigos postales de San Francisco.","status_date":"2026-11-11","in_example":false,"sources":[{"label":"Invest America: Mehta gift eligibility","url":"https://investamerica.org/mehta-san-francisco-gift-eligibility/"},{"label":"San Francisco Standard: November 16, 2026","url":"https://sfstandard.com/2026/11/16/neil-mehta-trump-accounts-san-francisco-kids-100-dollars/"}],"verified_on":"2026-12-24","note_en":"Funded November 11, 2026, using the address on file when the account was opened automatically.","note_es":"Se depositó el 11 de noviembre de 2026, según la dirección registrada cuando la cuenta se abrió automáticamente."},{"id":"bisignano-brooklyn-11234","name":"Bisignano Family Fund","group":"cash","scope":"local","per_child_cash":250,"shares":null,"ticker":null,"birth_years":{"from":2018,"to":2024},"who_en":"Children ages 2 to 8 living in ZIP code 11234 in Brooklyn, New York.","who_es":"Niños de 2 a 8 años que viven en el código postal 11234 de Brooklyn, Nueva York.","status_date":"2026-10-29","in_example":false,"sources":[{"label":"IRS: October 29, 2026","url":"https://www.irs.gov/newsroom/frank-bisignano-donates-to-trump-accounts-for-children-in-brooklyn-ny"},{"label":"Invest America: Bisignano gift eligibility","url":"https://investamerica.org/bisignano-brooklyn-gift-eligibility/"}],"verified_on":"2026-12-24","note_en":"From the family fund of Frank Bisignano, who leads the IRS and Trump Accounts.","note_es":"Proviene del fondo familiar de Frank Bisignano, quien dirige el IRS y las Cuentas Trump."},{"id":"loeb-brooklyn-11213","name":"Margaret and Daniel Loeb Foundation","group":"cash","scope":"local","per_child_cash":184.94,"shares":null,"ticker":null,"birth_years":{"from":2019,"to":2026},"who_en":"Children born from 2019 through 2026 living in ZIP code 11213 in Brooklyn, New York.","who_es":"Niños nacidos entre 2019 y 2026 que viven en el código postal 11213 de Brooklyn, Nueva York.","status_date":"2026-12-04","in_example":false,"sources":[{"label":"Invest America: Loeb gift eligibility","url":"https://investamerica.org/loeb-brooklyn-gift-eligibility/"}],"verified_on":"2026-12-24","note_en":"Deposits were made as of December 4, 2026. Local news reported $185.94 from one family; this page uses the amount published by Invest America.","note_es":"Los depósitos se completaron para el 4 de diciembre de 2026. La prensa local informó $185.94 según una familia; esta página usa la cantidad publicada por Invest America."},{"id":"dalio-connecticut","name":"Ray and Barbara Dalio","group":"promised","scope":"local","per_child_cash":250,"shares":null,"ticker":null,"birth_years":null,"who_en":"Connecticut children, at first those under 10 in ZIP codes where the median income is below $150,000.","who_es":"Niños de Connecticut, al principio los menores de 10 años en códigos postales con un ingreso mediano menor de $150,000.","status_date":"2025-12-17","in_example":false,"sources":[{"label":"Dalio Philanthropies: December 17, 2025","url":"https://www.daliophilanthropies.org/2025/12/17/dalios-connecticut-trump-account/"}],"verified_on":"2026-12-24","note_en":"Announced for about 300,000 children. We found no published deposit date.","note_es":"Se anunció para unos 300,000 niños. No encontramos una fecha de depósito publicada."},{"id":"micron-communities","name":"Micron Technology","group":"promised","scope":"local","per_child_cash":250,"shares":null,"ticker":null,"birth_years":null,"who_en":"Children under 18 with a Trump Account who live in certain counties near Micron sites in seven states.","who_es":"Menores de 18 años con una Cuenta Trump que viven en ciertos condados cerca de instalaciones de Micron en siete estados.","status_date":"2026-06-30","in_example":false,"sources":[{"label":"Micron: program page and list of counties","url":"https://www.micron.com/about/sustainability/micron-gives/community-investment"},{"label":"Micron: June 30, 2026 release","url":"https://micron.gcs-web.com/news-releases/news-release-details/micron-announces-250-million-investment-trump-accounts-reaching"}],"verified_on":"2026-12-24","note_en":"The states are California, Colorado, Idaho, Minnesota, New York, Texas and Virginia. The account must be open. We found no published deposit date.","note_es":"Los estados son California, Colorado, Idaho, Minnesota, Nueva York, Texas y Virginia. La cuenta debe estar abierta. No encontramos una fecha de depósito publicada."},{"id":"anonymous-san-francisco","name":"Anonymous donor (San Francisco)","group":"promised","scope":"local","per_child_cash":500,"shares":null,"ticker":null,"birth_years":{"from":2026,"to":2026},"who_en":"Children born in San Francisco in 2026.","who_es":"Niños nacidos en San Francisco en 2026.","status_date":"2026-02-06","in_example":false,"sources":[{"label":"California Governor: August 21, 2026","url":"https://www.gov.ca.gov/2026/08/21/free-money-for-kids-governor-newsom-and-first-partner-celebrate-one-million-families-claim-calkids-baby-bonds-accounts/"},{"label":"San Francisco Chronicle on Threads: February 6, 2026","url":"https://www.threads.com/@sfchronicle/post/DUbrVJPDttG/lurie-said-the-million-anonymous-donation-is-expected-to-amount-to-about-per"}],"verified_on":"2026-12-24","note_en":"The $500 is an estimate from a $3.5 million gift, so the final amount may differ. We found no published deposit date.","note_es":"Los $500 son una estimación a partir de un regalo de $3.5 millones, por lo que la cantidad final puede variar. No encontramos una fecha de depósito publicada.","name_es":"Donante anónimo (San Francisco)","approx":true},{"id":"stable-road-hawaii","name":"Stable Road Foundation","group":"promised","scope":"local","per_child_cash":250,"shares":null,"ticker":null,"birth_years":null,"who_en":"Hawaii children in foster care, ages 11 through 17.","who_es":"Niños de Hawái en hogares de acogida, de 11 a 17 años.","status_date":"2026-07-03","in_example":false,"sources":[{"label":"Hawaii Governor: July 3, 2026","url":"https://governor.hawaii.gov/newsroom/office-of-the-governor-news-release-gov-green-announces-first-in-the-nation-savings-accounts-for-foster-youth/"}],"verified_on":"2026-12-24","note_en":"We found no published deposit date.","note_es":"No encontramos una fecha de depósito publicada."},{"id":"anand-kern-county","name":"Anand Legacy Foundation","group":"promised","scope":"local","per_child_cash":1000,"shares":null,"ticker":null,"birth_years":null,"who_en":"Newborns in Kern County, California, whose mothers are in eligible rehabilitation programs and who have a Trump Account.","who_es":"Recién nacidos del condado de Kern, California, cuyas madres están en programas de rehabilitación que califican y que tienen una Cuenta Trump.","status_date":"2026-02-04","in_example":false,"sources":[{"label":"Foundation release, posted by State Senator Shannon Grove: February 4, 2026","url":"https://shannongroveca.com/anand-legacy-foundation-pledges-500000-for-trump-savings-accounts-in-kern-county/"},{"label":"23ABC Bakersfield: Kern County program","url":"https://www.turnto23.com/news/in-your-neighborhood/bakersfield/watch-live-kern-county-launches-trump-accounts-outreach-for-newborns"}],"verified_on":"2026-12-24","note_en":"The foundation pledged $500,000 in total. We found no published deposit date.","note_es":"La fundación prometió $500,000 en total. No encontramos una fecha de depósito publicada."},{"id":"gerstner-durham-school","name":"Brad Gerstner and Katie Simpson","group":"promised","scope":"local","per_child_cash":250,"shares":null,"ticker":null,"birth_years":null,"who_en":"Students at Murray-Massenburg Elementary School in Durham, North Carolina, who were signed up for accounts.","who_es":"Estudiantes de la escuela primaria Murray-Massenburg en Durham, Carolina del Norte, inscritos en las cuentas.","status_date":"2026-05-22","in_example":false,"sources":[{"label":"ABC11: May 22, 2026","url":"https://abc11.com/post/durham-launches-child-savings-accounts-aims-build-long-term-wealth-kids/19151947/"}],"verified_on":"2026-12-24","note_en":"Announced for the 700 students at the school. We found no confirmation of a deposit.","note_es":"Se anunció para los 700 estudiantes de la escuela. No encontramos confirmación de un depósito."}];
+const DAY = 864e5, START = Date.parse(D.start + 'T00:00:00Z'), ASOF = Date.parse(D.asof + 'T00:00:00Z');
+const SPAN = Math.max(1, D.days[D.days.length - 1][0]);
+
+// Every plan has the same number of points so one surface can become another.
+// The point just before a gift is drawn but never read out.
+const PTS = [0, 1, 2].map(k => {
+  const out = [];
+  let put = 0;
+  D.days.forEach(row => {
+    const today = D.gifts.filter(g => g.day === row[0]), add = today.reduce((s, g) => s + g.add[k], 0);
+    if (today.length && row[0]) out.push({day: row[0], v: (row[k + 1] - add) / 100, put: put / 100, skip: true});
+    put += add;
+    out.push({day: row[0], v: row[k + 1] / 100, put: put / 100});
+  });
+  return out;
+});
+const READ = PTS[0].map((p, i) => p.skip ? -1 : i).filter(i => i >= 0);
+const LAST = READ.length - 1;
+const GIFTS = D.gifts.filter(g => g.day > 0);
+const LOW = PTS.map(P => READ.reduce((b, r, i) => P[r].v < P[READ[b]].v ? i : b, 0));
+
+// Every scale starts at $0. Its top fits the plan on show.
+const AXIS = [0, 1, 2, 2].map(k => {
+  const need = Math.max(...PTS[k].map(p => Math.max(p.v, p.put))) * 1.1;
+  let best = null;
+  for (let e = 1; e < 1e9; e *= 10) for (const s of [1, 1.5, 2, 2.5, 4, 5]) for (const n of [3, 4]) {
+    if (s * e * n >= need && (!best || s * e * n < best[0])) best = [s * e * n, s * e];
+  }
+  return best;
+});
+
+const months = Math.max(0, (new Date(ASOF).getUTCFullYear() - new Date(START).getUTCFullYear()) * 12 + new Date(ASOF).getUTCMonth() - new Date(START).getUTCMonth() - (new Date(ASOF).getUTCDate() < new Date(START).getUTCDate() ? 1 : 0));
+const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+
+const TEXT = {
+  en: {
+    menu: 'Menu', close: 'Close', chart: 'Balance by date', years: 'The 18 years',
+    what: ['$1,000 from the Treasury and two donated SpaceX shares.', 'The starter gifts, plus $100 on July 4 and $100 at Christmas.', 'The starter gifts, plus $2,500 on July 4 and $2,500 at Christmas.', 'All three plans on one scale.'],
+    say: (d, p, c) => `<b>${d}.</b> ` + (c > 0 ? `${p} was put in, and the market added ${money(c)}.` : c < 0 ? `${p} was put in, and the market took away ${money(-c)}.` : `${p} was put in, and the market has not changed it.`),
+    hint: 'Drag the white circle to any day.', quest: 'Drag the circle to the lowest day.', found: (d, v) => `You found it. ${d}: ${v}.`,
+    scale: v => `Scale: $0 to ${v}.`, dots: ' Dotted line: put in.', marks: ' Orange: gifts.',
+    asof: d => `Prices as of the market close on ${d}.`,
+    putIn: v => `${v} put in`,
+    gift: {shares: v => `Gift: two SpaceX shares${v && ', ' + v}`, christmas: v => v ? `Christmas gift: ${v}` : 'Christmas gifts', july4: v => v ? `July 4 gift: ${v}` : 'July 4 gifts', tiny: v => v ? `Gift: ${v}` : 'Gifts'},
+    group: {cash: ['Cash', 'Money added to accounts.'], stock: ['Stock', 'Shares of a company added to accounts.'], promised: ['Promised', 'Announced in public. Not yet deposited, and not counted in any total.']},
+    shares: n => many(n, 'share', 'shares'), of: t => ({SPCX: 'SpaceX', ANT: 'Anthropic'}[t] || t),
+    worth: (v, d) => `${v} at the ${d} close`, worthIf: (v, d) => `Would be ${v} at the ${d} close`,
+    yes: 'In the chart above', no: 'Not in the chart above.', born: (a, b) => a === b ? ` It is for children born in ${a}.` : ` It is for children born from ${a} to ${b}.`,
+    said: d => `Announced ${d}.`, source: 'Source:', detail: 'More details', about: n => `More details about ${n}`,
+    show: 'Show state and local gifts', hide: 'Hide state and local gifts',
+    sum: (p, d) => `${p} on ${d}`, in: 'put in', up: 'added by the market', down: 'taken away by the market', same: 'change from the market', value: 'value now',
+    cash: 'from the Treasury', stockIn: 'in shares, priced the day they were added', family: 'in family gifts', fund: 'in the fund', stockNow: 'in two SpaceX shares', and: ' and ',
+    now: (v, d) => `The same three starter gifts at the ${d} prices, $1,000 plus two SpaceX shares, come to <b>${v}</b>. New claims receive SpaceX shares in later rounds. No exact date is published.`,
+    span: () => months < 12 ? many(months, 'month', 'months') : many(Math.floor(months / 12), 'year', 'years') + (months % 12 ? ' and ' + many(months % 12, 'month', 'months') : ''),
+    far: s => `So far, ${s} of 18 years.`, year: (n, s) => n * 12 <= months ? `Year ${n} is complete.` : (n - 1) * 12 <= months ? `Year ${n}. We are ${s} into the 18 years.` : `Year ${n} is empty. Nobody knows it yet.`
+  },
+  es: {
+    menu: 'Menú', close: 'Cerrar', chart: 'Saldo por fecha', years: 'Los 18 años',
+    what: ['$1,000 del Tesoro y dos acciones donadas de SpaceX.', 'Los regalos iniciales, más $100 el 4 de julio y $100 en Navidad.', 'Los regalos iniciales, más $2,500 el 4 de julio y $2,500 en Navidad.', 'Los tres planes en una sola escala.'],
+    say: (d, p, c) => `<b>${d}.</b> ` + (c > 0 ? `Se aportaron ${p} y el mercado sumó ${money(c)}.` : c < 0 ? `Se aportaron ${p} y el mercado restó ${money(-c)}.` : `Se aportaron ${p} y el mercado no los ha cambiado.`),
+    hint: 'Arrastra el círculo blanco a cualquier día.', quest: 'Arrastra el círculo al día más bajo.', found: (d, v) => `Lo encontraste. ${d}: ${v}.`,
+    scale: v => `Escala: $0 a ${v}.`, dots: ' Línea punteada: aportado.', marks: ' Naranja: regalos.',
+    asof: d => `Precios al cierre del mercado del ${d}.`,
+    putIn: v => `${v} aportados`,
+    gift: {shares: v => `Regalo: 2 acciones de SpaceX${v && ', ' + v}`, christmas: v => v ? `Regalo de Navidad: ${v}` : 'Regalos de Navidad', july4: v => v ? `Regalo del 4 de julio: ${v}` : 'Regalos del 4 de julio', tiny: v => v ? `Regalo: ${v}` : 'Regalos'},
+    group: {cash: ['Efectivo', 'Dinero agregado a las cuentas.'], stock: ['Acciones', 'Acciones de una empresa agregadas a las cuentas.'], promised: ['Prometido', 'Anunciado en público. Aún no se ha depositado y no se cuenta en ningún total.']},
+    shares: n => many(n, 'acción', 'acciones'), of: t => ({SPCX: 'SpaceX', ANT: 'Anthropic'}[t] || t),
+    worth: (v, d) => `${v} al cierre del ${d}`, worthIf: (v, d) => `Valdría ${v} al cierre del ${d}`,
+    yes: 'En la gráfica de arriba', no: 'No está en la gráfica de arriba.', born: (a, b) => a === b ? ` Es para niños nacidos en ${a}.` : ` Es para niños nacidos de ${a} a ${b}.`,
+    said: d => `Anunciado el ${d}.`, source: 'Fuente:', detail: 'Más detalles', about: n => `Más detalles sobre ${n}`,
+    show: 'Mostrar regalos estatales y locales', hide: 'Ocultar regalos estatales y locales',
+    sum: (p, d) => `${p} al ${d}`, in: 'aportados', up: 'sumados por el mercado', down: 'restados por el mercado', same: 'de cambio por el mercado', value: 'valor actual',
+    cash: 'del Tesoro', stockIn: 'en acciones, al precio del día en que se agregaron', family: 'en regalos familiares', fund: 'en el fondo', stockNow: 'en dos acciones de SpaceX', and: ' y ',
+    now: (v, d) => `Los mismos tres regalos iniciales a los precios del ${d}, $1,000 más dos acciones de SpaceX, suman <b>${v}</b>. Las cuentas nuevas reciben las acciones de SpaceX en rondas posteriores. No se ha publicado una fecha exacta.`,
+    span: () => months < 12 ? many(months, 'mes', 'meses') : many(Math.floor(months / 12), 'año', 'años') + (months % 12 ? ' y ' + many(months % 12, 'mes', 'meses') : ''),
+    far: s => `Hasta ahora, ${s} de 18 años.`, year: (n, s) => n * 12 <= months ? `El año ${n} está completo.` : (n - 1) * 12 <= months ? `Año ${n}. Llevamos ${s} de los 18 años.` : `El año ${n} está vacío. Nadie lo conoce todavía.`
+  }
+};
+const ES = {
+  skip: 'Ir al contenido', name: 'My Trump Account Tracker', n1: 'Gráfica', n2: 'Aprender', n3: 'Familias', n4: 'Preguntas',
+  h1: 'Mira cómo crece un regalo.', lead: 'Sigue tres formas de ahorrar en una Cuenta Trump, desde el primer día hasta los 18 años.',
+  choose: 'Elige un plan', p0: 'Regalos iniciales', p1: 'Regalos festivos', p2: 'Máximo anual', all: 'Comparar los tres',
+  example: 'Ejemplo: un niño nacido en 2026, con cuenta abierta desde el inicio y reclamada antes del 18 de diciembre de 2026. Es un modelo, nunca una cuenta real.',
+  learnH: 'Lo que se aportó', learnP: 'Regalos por niño, según anuncios públicos. Cada uno tiene sus propias reglas, así que ningún niño los recibe todos.', other: 'Elegir otro plan',
+  timeH: '18 años es mucho tiempo.', timeP: 'Cada cuadro es un año. La parte azul es lo que llevamos. El resto está vacío porque nadie lo conoce todavía.', day1: 'Primer día', age18: '18 años',
+  famH: '¿Quién está mirando?', kid: 'Soy niño o niña', grown: 'Soy una persona adulta', kidT: 'Cómo se mueve el mercado, en pocas palabras.', grownT: 'Lo que agrega cada plan y quién podría tener derecho.',
+  k1: 'Algunos niños empiezan con $1,000 del Tesoro de EE. UU. El dinero va al mercado. Algunos también reciben acciones, que son partes pequeñas de una empresa.',
+  k2: 'El mercado sube y baja. Cuando sube, la cuenta tiene más. Cuando baja, la cuenta tiene menos.',
+  k3: 'Tu familia también puede agregar regalos. Después esperas y miras hasta cumplir 18 años.', k4: '¿Puedes encontrar el día más bajo?',
+  g1: 'Todos los planes tienen el depósito de $1,000 del Tesoro y dos acciones donadas de SpaceX. Uno no agrega nada más. Otro agrega $200 al año en regalos festivos. Otro agrega $5,000 al año, el límite actual.',
+  g3: 'Los niños nacidos de 2025 a 2028 podrían tener derecho a los $1,000. Se aplican otras reglas.', irs: 'Leer las reglas del IRS (en inglés)',
+  q1: '¿Quién puede recibir los $1,000?', a1: '<p>Los niños nacidos de 2025 a 2028 podrían tener derecho. Se aplican otras reglas. <a href="https://www.irs.gov/instructions/i4547">Leer las reglas del IRS (en inglés)</a>.</p>',
+  q2: '¿Cuáles son los tres planes?', a2: '<p>Regalos iniciales son $1,000 del Tesoro de EE. UU. y dos acciones de SpaceX, una de SpaceX y otra de Elon Musk.</p><p>Regalos festivos agrega $100 el 4 de julio y $100 en Navidad.</p><p>Máximo anual agrega $2,500 en cada una de esas fechas. Eso coincide con el límite actual de $5,000 al año.</p>',
+  q3: '¿Cuándo entran los regalos?', a3: '<p>Si el mercado está cerrado el día de un regalo, el regalo entra en el siguiente cierre del mercado.</p><p>Los regalos del 4 de julio de 2026 entran el 6 de julio. Las acciones de SpaceX entran el 21 de diciembre. El regalo de Navidad de 2026 entra el 28 de diciembre.</p>',
+  q4: '¿Son reales estos números?', a4: '<p>Los precios de cierre son reales. La cuenta es un modelo de un niño de ejemplo y no se muestra la cuenta de ningún niño real. Los precios pasados no predicen resultados.</p>',
+  q5: '¿Cómo se calcula el valor?', a5: '<p>El efectivo se invierte en SPYM, un fondo que sigue al S&amp;P 500. Es <a href="https://home.treasury.gov/news/press-releases/sb0551">el fondo predeterminado de las Cuentas Trump (en inglés)</a>. Sus dividendos compran más del fondo en la fecha ex-dividendo. La comisión del fondo ya está incluida en su precio.</p><p>Las acciones donadas se quedan como acciones y usan el precio de cierre de SpaceX (SPCX).</p><p>Los precios de cierre vienen de Yahoo Finance y se comparan con Stock Analysis.</p>',
+  gov: 'Visitar el sitio oficial de las Cuentas Trump',
+  f1: 'My Trump Account Tracker es un proyecto educativo independiente. No está afiliado a ningún programa del gobierno.',
+  f2: 'La gráfica es un modelo que usa precios de cierre reales. Los precios pasados no predicen resultados.',
+  f3: 'Esta es una vista previa. Aún no se ha lanzado.'
+};
+const EN = {};
+document.querySelectorAll('[data-t]').forEach(e => { EN[e.dataset.t] = e.innerHTML; });
+
+let lang = 'en', view = 0, plan = 0, year = 0, quest = 0, local = false;
+let at = LAST, pos = SPAN, target = SPAN, held = false;
+let shape = PTS[0].map(p => p.v), top = AXIS[0][0], mix = 0;
+let morph = 0, glide = 0, geo, tags = [];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const trim = v => Number.isInteger(v) ? usd(v) : money(v);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const words = k => lang === 'es' ? ES[k] : EN[k];
+const when = (ms, o = {year: 'numeric', month: 'long', day: 'numeric'}) => new Intl.DateTimeFormat(lang === 'es' ? 'es-US' : 'en-US', {timeZone: 'UTC', ...o}).format(ms);
+const day = (d, o) => when(START + d * DAY, o);
+const short = d => day(d, {month: 'short', day: 'numeric'}).replace('.', '');
+const main = () => view === 3 ? 2 : view;   // the surface that carries the light
+const pen = document.createElement('canvas').getContext('2d');
+const wide = (s, size = 17) => { pen.font = `700 ${size}px ${getComputedStyle(document.body).fontFamily}`; return pen.measureText(s).width + 2; };
+
+/* Two copies of the chart sit on top of each other: a quiet one in white, and
+   a lit one in navy. The lit copy is cut to the water left of the circle, so
+   every word and number changes color exactly where the light reaches. */
+['base', 'lit'].forEach((id, i) => {
+  $(id).innerHTML = `<svg aria-hidden="true"></svg><div class="read"${i ? ' aria-hidden="true"' : ''}><p class="big"></p><p class="say"></p></div><div class="three"${i ? ' aria-hidden="true"' : ''}></div>`;
+});
+const both = (sel, html) => document.querySelectorAll('.layer ' + sel).forEach(e => { e.innerHTML = html; });
+const hits = (a, b, m = 0) => a.x0 < b.x1 + m && a.x1 > b.x0 - m && a.y0 < b.y1 + m && a.y1 > b.y0 - m;
+
+/* Month names under the chart: every month at first, fewer as the years add up */
+function ticks(x, W, small) {
+  const from = new Date(START), room = small ? 44 : 58, out = [];
+  const every = [1, 2, 3, 6, 12, 24, 36].find(n => x(30.4 * n) >= room) || 48;
+  for (let n = 0; ; n++) {
+    const t = Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + n, 1), m = new Date(t).getUTCMonth(), d = Math.max(0, (t - START) / DAY);
+    if (d > SPAN) return out;
+    if (every < 12 ? m % every : m || new Date(t).getUTCFullYear() % (every / 12)) continue;
+    const s = m === 0 ? String(new Date(t).getUTCFullYear()) : when(t, {month: 'short'}).replace('.', ''), px = Math.max(small ? 12 : 24, x(d));
+    if (px + wide(s, 15) < W - 4 && (!out.length || px > out[out.length - 1][2])) out.push([px, s, px + wide(s, 15) + 6]);
+  }
+}
+
+/* Gift labels sit just left of the jump they explain. Newest first; one that cannot fit is left out,
+   and the orange line plus the line under the chart still name it. */
+function label(x, y, W, end, names) {
+  const V = PTS[main()].map(p => p.v), P = PTS[main()], t = TEXT[lang], out = [];
+  const rest = {x: x(SPAN), y: y(V[V.length - 1])};
+  const taken = [{x0: rest.x - 20, x1: rest.x + 20, y0: rest.y - 20, y1: rest.y + 20}, {x0: rest.x - 34, x1: W, y0: rest.y - 52, y1: rest.y - 26}];
+  taken.push(...names, view === 3 ? rect('.three') : digits());
+  for (const g of [...GIFTS].reverse()) {
+    if (out.length === (W <= 640 ? 2 : 3)) break;
+    const add = g.add[main()], i = P.findIndex(p => p.day === g.day);
+    if (!add && view < 3) continue;
+    const x1 = Math.min(x(g.day) - 12, end - 26), edge = W <= 640 ? 70 : 90;
+    const v = view === 3 ? '' : g.kind === 'shares' ? money(add / 100) : trim(add / 100);
+    // Narrow screens get a shorter label; the full one is in the line under the chart.
+    const s = [t.gift[g.kind](v), ...(g.kind === 'shares' ? [t.gift.shares('')] : []), t.gift.tiny(v)].find(s => x1 - wide(s) >= edge);
+    if (!s) continue;
+    const w = wide(s), x0 = x1 - w;
+    let sky = y(V[i]), sea = sky;
+    P.forEach((p, k) => { if (x(p.day) >= x0 - 8 && k <= i) { sky = Math.min(sky, y(V[k])); sea = Math.max(sea, y(V[k])); } });
+    // Above the water if there is room, otherwise just under its surface.
+    const up = Math.min(sky - 14, (y(V[i]) + y(V[i + 1])) / 2 + 6), tries = [];
+    for (let n = 0; n < 16; n++) tries.push(up - 12 * n);
+    for (let n = 0; n < 8; n++) tries.push(sea + 26 + 12 * n);
+    let box, ok = false;
+    for (const base of tries) {
+      box = {x0, x1, y0: base - 16, y1: base + 5, base, s};
+      ok = box.y0 > 0 && !taken.some(b => hits(box, b, 3));
+      if (ok) break;
+    }
+    if (ok) { taken.push(box); out.push(box); }
+  }
+  return out;
+}
+function rect(sel) {
+  const s = $('stage').getBoundingClientRect(), r = document.querySelector('#base ' + sel).getBoundingClientRect();
+  return {x0: r.left - s.left, x1: r.right - s.left, y0: r.top - s.top, y1: r.bottom - s.top};
+}
+function digits() {
+  const box = rect('.read'), num = document.querySelector('#base .big'), r = document.createRange();
+  r.selectNodeContents(num);
+  box.x1 = box.x0 + r.getBoundingClientRect().width;
+  box.y0 += parseFloat(getComputedStyle(num).fontSize) * .07;   // the digits start below the top of their box
+  return box;
+}
+/* "$1,000 put in" goes beside its dotted line, wherever the balance leaves room */
+function putLabel(x, y, end, small) {
+  const P = PTS[view], s = TEXT[lang].putIn(usd(P[0].put)), w = wide(s), stop = GIFTS.length ? x(GIFTS[0].day) : end;
+  const big = digits(), line = y(P[0].put);
+  for (const base of [line + 24, line - 15]) for (let x1 = Math.min(stop, end) - 12; x1 - w > (small ? 70 : 90); x1 -= 8) {
+    const box = {x0: x1 - w, x1, y0: base - 15, y1: base + 5};
+    if (hits(box, big, 4) || tags.some(g => hits({...box, x1: box.x1 + 28}, g, 4))) continue;
+    const near = P.filter(p => x(p.day) > box.x0 - 12 && x(p.day) < x1 + 12);
+    if (near.every(p => y(p.v) < box.y0 - 5 || y(p.v) > box.y1 + 4)) return [x1, base, s];
+  }
+  return null;
+}
+
+function draw() {
+  const W = $('stage').clientWidth, H = $('stage').clientHeight, small = W <= 640;
+  const T = 20, floor = H - 34, end = W - (small ? 30 : Math.max(48, Math.min(100, W * .05)));
+  const x = d => d / SPAN * end, y = v => floor - v / top * (floor - T);
+  geo = {W, H, end, floor, x, y};
+  const calm = view < 3 ? mix < .01 : mix > .99;
+  const pts = vs => vs.map((v, i) => x(PTS[0][i].day).toFixed(1) + ' ' + y(v).toFixed(1));
+  const area = vs => `M0 ${floor}L${pts(vs).join('L')}L${end} ${floor}Z`;
+  const text = (cls, tx, ty, s, a = '') => `<text class="${cls}" x="${tx}" y="${ty}" ${a}>${s}</text>`;
+  const step = AXIS[view][1], left = small ? 76 : Math.max((W - 1240) / 2, 88);
+  const months = ticks(x, W, small), first = PTS.map(P => y(P[0].v));
+  const names = [];
+  if (floor - first[2] > 90) names.push(['p2', Math.min(first[2] + 42, first[1] - 30)]);
+  if (first[0] < floor - 44) names.push(['p1', first[1] - 12]);
+  if (first[0] < floor - 40) names.push(['p0', floor - (floor - first[0]) / 2 + 7]);
+  tags = calm ? label(x, y, W, end, view < 3 ? [] : names.map(([k, b]) => ({x0: left, x1: left + wide(words(k)), y0: b - 16, y1: b + 5}))) : [];
+  const put = calm && view < 3 ? putLabel(x, y, end, small) : null;
+  const layer = lit => {
+    let s = lit ? '' : `<path d="${area(shape)}" fill="#1b60b3"/>`;
+    if (mix) {
+      s += `<g opacity="${mix}"><path d="${area(PTS[1].map(p => p.v))}" fill="${lit ? '#f2ffff' : '#8dbdee'}"/><path d="${area(PTS[0].map(p => p.v))}" fill="#0b4a98"/></g>`;
+    }
+    for (let v = 0; v <= top + .5; v += step) {
+      const inFirst = mix && v === 0;
+      s += `<line x1="0" x2="${v ? (small ? 58 : 72) : W}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".6"/>`;
+      if (y(v) > 18) s += text('tick', small ? 12 : 24, y(v) - 7, top >= 1e5 && v ? `$${v / 1000}K` : usd(v), inFirst ? 'style="fill:#fff"' : '');
+    }
+    if (!lit) months.forEach(m => { s += text('', m[0], H - 10, m[1]); });
+    if (view < 3 && mix < .01) {
+      const P = PTS[view];
+      let d = `M0 ${y(P[0].put)}`;
+      P.forEach((p, i) => { if (i) d += `H${x(p.day).toFixed(1)}` + (p.put === P[i - 1].put ? '' : `M${x(p.day).toFixed(1)} ${y(p.put).toFixed(1)}`); });
+      s += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6"/>`;
+      if (put) s += text('strong', put[0], put[1], put[2], 'text-anchor="end"');
+    }
+    if (mix) {
+      s += `<g opacity="${mix}">${names.map(([k, b]) => text('strong', left, b, words(k), k === 'p0' ? 'style="fill:#fff"' : '')).join('')}</g>`;
+    }
+    if (lit) s += `<path d="M${pts(shape).join('L')}" fill="none" stroke="#f4ffff" stroke-width="7" stroke-linejoin="round"/>`;
+    GIFTS.forEach(g => {
+      const i = PTS[0].findIndex(p => p.day === g.day);
+      if (shape[i + 1] > shape[i]) s += `<line class="jump" x1="${x(g.day)}" x2="${x(g.day)}" y1="${y(shape[i])}" y2="${y(shape[i + 1])}" stroke="#ffc7a1" stroke-width="7" stroke-linecap="round"/>`;
+    });
+    tags.forEach(g => { s += text('strong gift', g.x1, g.base, g.s, 'text-anchor="end"'); });
+    return s;
+  };
+  $('base').firstChild.innerHTML = layer(false);
+  $('lit').firstChild.innerHTML = layer(true);
+  light();
+}
+
+/* Move the light. Cheap enough to run on every frame of a drag. */
+function light() {
+  const {x, y, floor, W} = geo, px = x(pos);
+  let i = 0;
+  while (i < shape.length - 1 && PTS[0][i + 1].day <= pos) i++;
+  const a = PTS[0][i], b = PTS[0][Math.min(i + 1, shape.length - 1)];
+  const f = b.day > a.day ? (pos - a.day) / (b.day - a.day) : 0;
+  const v = shape[i] + (shape[Math.min(i + 1, shape.length - 1)] - shape[i]) * f, py = y(v);
+  let d = `M0 ${floor}`;
+  for (let k = 0; k <= i; k++) d += `L${x(PTS[0][k].day).toFixed(1)} ${y(shape[k]).toFixed(1)}`;
+  $('lit').style.clipPath = `path("${d}L${px.toFixed(1)} ${py.toFixed(1)}L${px.toFixed(1)} ${floor}Z")`;
+  $('beam').style.height = floor - py + 'px';
+  $('beam').style.transform = `translate(${px}px,${py}px)`;
+  $('knob').style.transform = `translate(${Math.max(19, px)}px,${py}px)`;
+  const tag = $('date'), w = tag.offsetWidth, tx = Math.max(12, Math.min(W - w - 12, px - w / 2)), ty = Math.max(0, py - 50);
+  tag.style.transform = `translate(${tx}px,${ty}px)`;
+  const over = [{x0: px - 18, x1: px + 18, y0: py - 18, y1: py + 18}, {x0: tx, x1: tx + w, y0: ty, y1: ty + 22}];
+  document.querySelectorAll('.layer svg').forEach(s => s.querySelectorAll('.gift').forEach((g, k) => { g.style.opacity = over.some(o => hits(tags[k], o, 1)) ? 0 : 1; }));
+}
+// The big number shrinks just enough to clear the light beam on its right and the balance line above it.
+let fitted = '';
+function fit(n) {
+  const W = $('stage').clientWidth, H = $('stage').clientHeight, key = [W, H, n, view, lang].join('/'), big = document.querySelector('#base .big');
+  if (key === fitted || view === 3) return;
+  fitted = key;
+  const set = f => document.querySelectorAll('.big').forEach(e => e.style.setProperty('--fit', f));
+  set(1);
+  const r = document.createRange();
+  r.selectNodeContents(big);
+  const s = $('stage').getBoundingClientRect(), b = r.getBoundingClientRect(), left = b.left - s.left;
+  const end = W - (W <= 640 ? 30 : Math.max(48, Math.min(100, W * .05))), side = Math.min(1, (end - 14 - left) / b.width);
+  const size = parseFloat(getComputedStyle(big).fontSize), base = big.getBoundingClientRect().bottom - s.top - size * .07, floor = H - 34;
+  const over = PTS[view].filter(p => p.day / SPAN * end < left + b.width * side), low = Math.min(...over.map(p => Math.min(p.v, p.put)));
+  const tall = (base - (floor - low / AXIS[view][0] * (floor - 20)) - 20) / (size * .74);
+  set(tall < .55 ? side : Math.min(side, tall));      // once the scale has outgrown the early balances, the line may pass behind it
+}
+const giftsOn = d => GIFTS.filter(g => g.day === d && g.add[main()]).map(g => TEXT[lang].gift[g.kind](view === 3 ? '' : g.kind === 'shares' ? money(g.add[main()] / 100) : trim(g.add[main()] / 100)));
+function read() {
+  const t = TEXT[lang], d = PTS[0][READ[at]].day, p = PTS[main()][READ[at]];
+  const vals = PTS.map(P => money(P[READ[at]].v));
+  if (view === 3) {
+    both('.three', vals.map((v, k) => `<p><b>${v}</b>${words('p' + k)}</p>`).join(''));
+    document.querySelectorAll('.three').forEach(e => e.classList.toggle('long', vals[2].length > 10));
+  }
+  else {
+    const [whole, part] = money(p.v).split('.');
+    both('.big', `${whole}<small>.${part}</small>`);
+    both('.say', t.say(day(d), money(p.put), Math.round((p.v - p.put) * 100) / 100));
+    fit(whole.length);
+  }
+  $('date').textContent = short(d);
+  const s = $('stage'), g = giftsOn(d);
+  s.setAttribute('aria-valuemax', LAST); s.setAttribute('aria-valuenow', at);
+  s.setAttribute('aria-valuetext', `${day(d)}: ` + (view === 3 ? vals.map((v, k) => `${words('p' + k)} ${v}`).join(', ') : money(p.v)) + (g.length ? `. ${g.join('. ')}` : ''));
+  hint();
+}
+function hint() {
+  const t = TEXT[lang], d = PTS[0][READ[at]].day, g = giftsOn(d), low = LOW[main()];
+  $('hint').textContent = quest === 2 ? t.found(day(PTS[0][READ[low]].day), money(PTS[main()][READ[low]].v)) : quest ? t.quest : g.length ? `${short(d)}. ${g.join('. ')}.${at === LAST ? ' ' + t.hint : ''}` : t.hint;
+  $('stage').classList.toggle('quest', quest > 0);
+}
+
+/* What was put in: every row comes from contributors.json */
+function gifts() {
+  const t = TEXT[lang], date = when(ASOF), es = lang === 'es';
+  const row = c => {
+    const cash = c.per_child_cash, price = D.prices[c.ticker], name = esc(es && c.name_es || c.name), promised = c.group === 'promised', by = c.birth_years;
+    const link = s => `<a href="${esc(s.url)}">${esc(s.label)}</a>`, note = es ? c.note_es : c.note_en;
+    let h = `<li data-id="${esc(c.id)}"><p class="amt">${cash ? (c.approx ? (es ? 'unos ' : 'about ') : '') + trim(cash) : t.shares(c.shares)}</p><h4>${name}</h4>`;
+    if (c.shares) h += `<p class="worth">${esc(t.of(c.ticker))} (${esc(c.ticker)}). ${price ? (promised ? t.worthIf : t.worth)(money(price * c.shares / 100), date) + '.' : ''}</p>`;
+    h += `<p class="whom">${esc(es ? c.who_es : c.who_en)}</p>`;
+    if (promised) h += `<p class="where">${t.said(when(Date.parse(c.status_date + 'T00:00:00Z')))}</p>`;
+    else if (c.in_example) h += `<p class="where yes">${t.yes}</p>`;
+    else if (c.scope === 'national') h += `<p class="where">${t.no}${by && (by.from > 2026 || by.to < 2026) ? t.born(by.from, by.to) : ''}</p>`;
+    h += `<p class="src"><span>${t.source} ${link(c.sources[0])}</span></p>`;
+    if (note || c.sources[1]) h += `<details><summary aria-label="${esc(t.about(name))}">${t.detail}</summary>${note ? `<p>${esc(note)}</p>` : ''}${c.sources.slice(1).map(s => `<p class="src"><span>${t.source} ${link(s)}</span></p>`).join('')}</details>`;
+    return h + '</li>';
+  };
+  const cards = scope => ['cash', 'stock', 'promised'].map(g => {
+    const list = PEOPLE.filter(c => c.scope === scope && c.group === g);
+    return list.length ? `<section class="group ${g}"><div><h3>${t.group[g][0]}</h3><p>${t.group[g][1]}</p></div><ul class="gives">${list.map(row).join('')}</ul></section>` : '';
+  }).join('');
+  $('national').innerHTML = cards('national');
+  $('local').innerHTML = cards('local');
+  more();
+}
+function more() {
+  $('more-gifts').hidden = !PEOPLE.some(c => c.scope === 'local');
+  $('more-gifts').textContent = TEXT[lang][local ? 'hide' : 'show'];
+  $('more-gifts').setAttribute('aria-expanded', local);
+  $('local').hidden = !local;
+}
+function sum() {
+  const t = TEXT[lang], n = D.now[plan], c = n.market_change, m = v => money(v / 100), date = when(ASOF);
+  const list = a => a.length < 3 ? a.join(t.and) : a.slice(0, -1).join(', ') + t.and + a[a.length - 1];
+  $('sumH').textContent = t.sum(words('p' + plan), date);
+  $('eq').innerHTML = `<div><b>${m(n.put_in)}</b>${t.in}<span>${list([`${m(n.treasury_in)} ${t.cash}`, n.shares_in && `${m(n.shares_in)} ${t.stockIn}`, n.family_in && `${m(n.family_in)} ${t.family}`].filter(Boolean))}</span></div>`
+    + `<div><b>${c > 0 ? '+' : c < 0 ? '−' : ''}${m(Math.abs(c))}</b>${c > 0 ? t.up : c < 0 ? t.down : t.same}</div>`
+    + `<div><b>${m(n.value)}</b>${t.value}<span>${list([`${m(n.fund_value)} ${t.fund}`, n.shares_value && `${m(n.shares_value)} ${t.stockNow}`].filter(Boolean))}</span></div>`;
+  $('now').innerHTML = t.now(m(D.today), date);
+}
+function years() {
+  const t = TEXT[lang], s = t.span();
+  $('years').setAttribute('aria-label', t.years);
+  [...$('years').children].forEach((b, i) => {
+    b.setAttribute('aria-pressed', i + 1 === year); b.tabIndex = i + 1 === (year || 1) ? 0 : -1;
+    b.setAttribute('aria-label', t.year(i + 1, s));
+  });
+  $('yearSay').textContent = year ? t.year(year, s) : t.far(s);
+}
+function render() {
+  const t = TEXT[lang];
+  $('what').textContent = t.what[view];
+  $('scale').textContent = t.scale(usd(AXIS[view][0])) + (view < 3 ? t.dots : '') + (GIFTS.length ? t.marks : '');
+  $('asof').textContent = t.asof(when(ASOF));
+  $('stage').setAttribute('aria-label', t.chart);
+  document.querySelectorAll('.read').forEach(e => { e.hidden = view === 3; });
+  document.querySelectorAll('.three').forEach(e => { e.hidden = view !== 3; });
+  $('menu').textContent = $('header').classList.contains('open') ? t.close : t.menu;
+  read(); draw(); sum(); years();
+}
+function choose(k) {
+  view = k; if (k < 3) plan = k;
+  if (quest === 2) quest = 0;
+  const from = {shape: shape.slice(), top, mix}, to = {shape: PTS[main()].map(p => p.v), top: AXIS[k][0], mix: k === 3 ? 1 : 0};
+  cancelAnimationFrame(morph);
+  const set = e => {
+    shape = e === 1 ? to.shape : from.shape.map((v, i) => v + (to.shape[i] - v) * e);
+    top = from.top + (to.top - from.top) * e; mix = from.mix + (to.mix - from.mix) * e;
+  };
+  if (still.matches) set(1);
+  render();
+  $('live').textContent = `${k === 3 ? words('all') : words('p' + k)}. ${$('scale').textContent} ${$('stage').getAttribute('aria-valuetext')}.`;
+  if (still.matches) return;
+  const t0 = performance.now();
+  const run = now => {
+    const q = Math.min(1, Math.max(0, (now - t0) / 700)); set(q === 1 ? 1 : 1 - Math.pow(1 - q, 4)); draw();
+    if (q < 1) morph = requestAnimationFrame(run);
+  };
+  morph = requestAnimationFrame(run);
+}
+
+/* Moving through time */
+const nearest = d => READ.reduce((b, r, i) => Math.abs(PTS[0][r].day - d) < Math.abs(PTS[0][READ[b]].day - d) ? i : b, 0);
+function show(i) { if (i !== at) { at = i; read(); } }
+function slide(d) {
+  target = d; cancelAnimationFrame(glide);
+  if (still.matches) { pos = d; light(); return; }
+  const run = () => {
+    pos += (target - pos) * .32;
+    if (Math.abs(target - pos) < .04) pos = target;
+    light();
+    if (pos !== target) glide = requestAnimationFrame(run);
+  };
+  run();
+}
+function go(i) {
+  show(Math.max(0, Math.min(LAST, i))); slide(PTS[0][READ[at]].day);
+  const P = PTS[main()];
+  if (quest === 1 && P[READ[at]].v === P[READ[LOW[main()]]].v) { quest = 2; hint(); $('live').textContent = $('hint').textContent; }
+}
+const stage = $('stage');
+const under = e => {
+  let d = Math.max(0, Math.min(SPAN, (e.clientX - stage.getBoundingClientRect().left) / geo.end * SPAN));
+  const low = PTS[0][READ[LOW[main()]]].day;
+  if (quest && Math.abs(d - low) < SPAN * .015) d = low;
+  return d;
+};
+stage.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  held = true; stage.classList.add('held'); stage.setPointerCapture(e.pointerId);
+  const d = under(e); show(nearest(d)); slide(d);
+});
+stage.addEventListener('pointermove', e => { if (held) { const d = under(e); show(nearest(d)); slide(d); } });
+const drop = () => { if (held) { held = false; stage.classList.remove('held'); go(at); } };
+stage.addEventListener('pointerup', drop);
+stage.addEventListener('pointercancel', drop);
+stage.addEventListener('keydown', e => {
+  const to = {ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, PageDown: at - 20, PageUp: at + 20, Home: 0, End: LAST}[e.key];
+  if (to === undefined) return;
+  e.preventDefault(); go(to);
+});
+$('plans').addEventListener('change', e => choose(+e.target.value));
+new ResizeObserver(() => { if (view < 3) fit(money(PTS[main()][READ[at]].v).split('.')[0].length); draw(); }).observe(stage);
+
+/* Sections */
+$('more-gifts').addEventListener('click', () => { local = !local; more(); });
+$('years').innerHTML = Array.from({length: 18}, (_, i) => {
+  const part = Math.max(0, Math.min(1, SPAN / 365.25 - i)), inside = part >= .34;
+  const spot = part <= 0 || part >= 1 ? '' : inside ? `right:${100 - part * 100}%` : `left:${part * 100}%`;
+  return `<button type="button">${part ? `<i style="width:${(part * 100).toFixed(2)}%"></i>` : ''}<em class="${inside ? 'on' : ''}" style="${spot}">${i + 1}</em></button>`;
+}).join('');
+$('years').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const n = [...$('years').children].indexOf(b) + 1; year = n === year ? 0 : n; years(); } });
+$('years').addEventListener('keydown', e => {
+  const n = [...$('years').children].indexOf(document.activeElement), k = {ArrowLeft: n - 1, ArrowRight: n + 1, ArrowUp: n - 6, ArrowDown: n + 6, Home: 0, End: 17}[e.key];
+  if (k === undefined) return;
+  e.preventDefault(); if (k < 0 || k > 17) return;
+  year = k + 1; years(); $('years').children[k].focus();
+});
+$('doors').addEventListener('click', e => {
+  const b = e.target.closest('.door>button'); if (!b) return;
+  document.querySelectorAll('.door').forEach(d => {
+    const on = d.contains(b); d.classList.toggle('open', on);
+    d.firstElementChild.setAttribute('aria-expanded', on); d.lastElementChild.hidden = !on;
+  });
+});
+$('find').addEventListener('click', () => {
+  document.querySelector('#plans input[value="0"]').checked = true;
+  quest = 1; choose(0); go(LAST);
+  $('tracker').scrollIntoView({behavior: still.matches ? 'auto' : 'smooth'}); stage.focus({preventScroll: true});
+});
+
+/* Menu, language, footer */
+const menu = open => { $('header').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); $('menu').textContent = TEXT[lang][open ? 'close' : 'menu']; };
+$('menu').addEventListener('click', () => menu(!$('header').classList.contains('open')));
+$('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('header').classList.contains('open')) { menu(false); $('menu').focus(); } });
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = words(e.dataset.t); });
+  document.querySelectorAll('[data-lang]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  $('nav').setAttribute('aria-label', lang === 'es' ? 'Principal' : 'Main');
+  document.title = words('name'); $('live').textContent = '';
+  gifts(); render();
+}));
+
+gifts(); render();
+
+/* On arrival the light crosses the chart once, reading real days as it goes. */
+if (!still.matches) {
+  const t0 = performance.now();
+  const run = now => {
+    const q = Math.min(1, Math.max(0, (now - t0 - 250) / 2100)), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+    pos = SPAN * e; show(nearest(pos)); light();
+    if (q < 1) glide = requestAnimationFrame(run);
+  };
+  glide = requestAnimationFrame(run);
+}
+})();
+
+</script>
+</body>
+</html>
