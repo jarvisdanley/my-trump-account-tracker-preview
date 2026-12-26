@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en" data-asof="2026-12-24">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How compounding works | My Trump Account Tracker</title>
+<meta name="description" content="What $1,000 became in real 18-year periods, poor, middle and strong. Past market history. Not a forecast. Independent. Not a government site.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Trump Account Tracker">
+<meta property="og:title" content="How compounding works | My Trump Account Tracker">
+<meta property="og:description" content="What $1,000 became in real 18-year periods, poor, middle and strong. Past market history. Not a forecast. Independent. Not a government site.">
+<!-- Before launch: put the full https address in front of share.png, or most apps will not show the picture. -->
+<meta property="og:image" content="../share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Trump Account Tracker: Trump Accounts explained for families. Independent. Not a government site.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23063f8a'/%3E%3Cpath d='M0 46Q16 44 28 38T64 20V50a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50Z' fill='%236cc8f8'/%3E%3Ccircle cx='46' cy='28' r='9' fill='%23ffc7a1'/%3E%3C/svg%3E">
+<style>
+/* Shared by every page: colors, type, header, footer, buttons, the "waiting" card and the links at the end. */
+:root{
+  --navy:#04264f; --ocean:#063f8a; --water:#1b60b3; --blue:#0b57b0;
+  --sky:#6cc8f8; --aqua:#a4f1ee; --shallow:#def5f8; --apricot:#ffc7a1; --ink:#0a2547; --line:#a9d6e2;
+  --edge:max(20px,(100vw - 1240px)/2); --bar:60px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:calc(var(--bar) + 16px);background:var(--ocean)}
+body{font:400 19px/1.5 -apple-system,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--navy);color:#fff}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+header :focus-visible,#hero :focus-visible,.intro :focus-visible,footer :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:20px;top:-80px;background:#fff;padding:10px 14px;z-index:9}.skip:focus{top:6px}
+h1,h2{font-weight:700;letter-spacing:-.038em;text-wrap:balance}
+h2{font-size:clamp(34px,4vw,56px);line-height:1.04}
+.nb{white-space:nowrap}
+
+/* Header */
+header{position:sticky;top:0;z-index:5;background:var(--ocean);color:#fff}
+.bar{display:flex;column-gap:16px;align-items:center;height:var(--bar);font-size:17px;padding-inline:var(--edge)}
+.name{font-weight:700;text-decoration:none;white-space:nowrap;line-height:44px}
+.indep{margin-right:auto;line-height:1.2}
+#nav{display:flex;gap:28px;margin-right:16px}
+#nav a{text-decoration:none;white-space:nowrap;line-height:44px;min-width:44px}#nav a:hover{text-decoration:underline}
+#nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.lang{display:flex;gap:4px}
+.lang button,.menu{height:44px;padding:0 8px;min-width:44px}
+.lang button:hover,.menu:hover{text-decoration:underline;text-underline-offset:.2em}
+.lang [aria-pressed=true]{font-weight:700}
+.menu{display:none}
+
+.act{display:inline-block;min-height:52px;padding:13px 26px;border-radius:26px;line-height:26px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff}
+.act:hover{background:var(--ocean)}
+:is(#hero,.intro) .act{margin-top:18px;background:#fff;color:var(--navy)}:is(#hero,.intro) .act:hover{background:var(--aqua)}
+
+.tiles{padding:16px;max-width:1720px;margin-inline:auto;display:grid;gap:16px}
+.card{border-radius:32px;padding:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:5fr 7fr;gap:24px 64px;align-items:start;scroll-margin-top:calc(var(--bar) + 16px)}
+.wait{background:var(--sky);color:var(--navy);align-items:center}
+.wait h2+*{margin-top:16px;max-width:26em;text-wrap:pretty}.wait h2+div p+p{margin-top:10px}
+.row p{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600}
+.row b{font-size:30px;line-height:1.2;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.row+.row{margin-top:16px}
+.track{display:flex;gap:2px;height:44px;margin-top:6px}
+.track i{border-radius:4px;flex:none;background:var(--navy)}.track i+i{background:var(--water)}
+.key{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:17px}
+.key i{width:18px;height:18px;border-radius:4px;background:var(--navy)}.key i+span+i{margin-left:14px;background:var(--water)}
+.hist{margin-top:12px;font-weight:700}
+.wait a{display:inline-block;line-height:44px;font-weight:600}
+
+/* The rest of the site, at the end of every page */
+.next{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;padding:clamp(28px,3.4vw,52px) var(--edge) clamp(36px,4.4vw,68px)}
+.next a{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:78px;padding:12px 0;border-bottom:2px solid var(--line);font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+.next a:hover{color:var(--blue)}
+.next a::after{content:"";flex:none;width:11px;height:11px;margin-right:4px;border:solid var(--blue);border-width:3px 3px 0 0;transform:rotate(45deg)}
+
+footer{background:var(--ocean);color:#fff;padding:36px var(--edge) 44px;font-size:17px}
+footer p{max-width:46em}footer p+p{margin-top:4px}
+
+@media (max-width:1280px){
+  :root{--bar:66px}
+  .bar{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:36px 30px}
+  .name{margin-bottom:-8px}.indep{grid-area:2/1;align-self:start}#nav{grid-area:1/2/3/3}.lang{grid-area:1/3/3/4}
+}
+@media (max-width:980px){.card{grid-template-columns:1fr}#nav{gap:12px;margin-right:4px}}
+@media (max-width:860px){
+  :root{--bar:70px}
+  .bar{grid-template-rows:44px 26px;column-gap:4px}.name{margin:0}.indep{grid-area:2/1/3/4}
+  .menu{display:block;grid-area:1/3;padding-right:0}.lang{grid-area:1/2}.lang [aria-pressed=true]{display:none}
+  #nav{display:none;position:absolute;left:0;right:0;top:var(--bar);margin:0;gap:0;flex-direction:column;background:var(--ocean);padding:4px var(--edge) 20px;box-shadow:0 24px 32px rgb(3 27 60/.3)}
+  .open #nav{display:flex}
+  #nav a{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:58px}
+}
+@media (max-width:640px){
+  body{font-size:18px;line-height:1.45}
+  h2{font-size:32px;line-height:1.06}
+  :is(#hero,.intro) .act{margin-top:12px;min-height:48px;padding:11px 24px}
+  .tiles{padding:10px;gap:10px}
+  .card{border-radius:26px;padding:26px 22px;gap:16px}
+  .wait{gap:20px}.wait h2+*{margin-top:12px}.track{height:36px}.row b{font-size:28px}.row+.row{margin-top:12px}
+  .next{grid-template-columns:1fr;padding:12px 32px 32px}.next a{font-size:20px;min-height:64px}
+  footer{padding-block:30px 36px}
+}
+@media (max-width:430px){.name{letter-spacing:-.025em}.lang button{padding:0 4px}.menu{padding-left:4px}}
+@media (max-width:379px){.name{white-space:normal;line-height:1.1;min-height:44px;display:flex;align-items:center}.lang button,.menu{padding:0 6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{header{position:static}.menu,.lang,#nav,.act,.skip,.next,.back{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}
+/* The pages behind the front page. Most of this is the tracker page of December 24, 2026, split up. */
+h1{font-size:clamp(36px,4.6vw,68px);line-height:1.02}
+
+/* Every inner page opens the same way: the way back, one heading, one thought, one button */
+.intro{background:var(--ocean);color:#fff;padding:14px var(--edge) clamp(36px,4vw,60px)}
+.back{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:17px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.back::before{content:"";flex:none;width:9px;height:9px;margin-left:3px;border:solid;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.intro h1{margin-top:clamp(6px,1.4vw,20px)}
+.intro .lead{margin-top:16px;font-size:clamp(19px,1.7vw,23px);line-height:1.4;max-width:35em;text-wrap:pretty}
+#hero .way{padding:14px var(--edge) 0}
+
+/* What it is: four facts */
+.what-facts{padding:clamp(40px,4.4vw,72px) var(--edge) 0;scroll-margin-top:var(--bar)}
+.what-facts dl{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px}
+.what-facts dl>div{border-top:3px solid var(--navy);padding-top:16px}
+.what-facts dt{font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.what-facts dd{margin:8px 0 0;max-width:34em;text-wrap:pretty}
+
+/* Hero: the tracker is the hero */
+#hero{background:var(--ocean);color:#fff;overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:24px 56px;align-items:end;padding:4px var(--edge) 22px}
+.top .lead{font-size:20px;line-height:1.4;margin-top:16px;max-width:33em;text-wrap:pretty}
+.plans{border:0;padding:4px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--water);border-radius:18px}
+.plans label{position:relative;cursor:pointer}
+.plans input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.plans span{display:grid;place-items:center;text-align:center;min-height:46px;padding:4px 8px;font-size:17px;line-height:1.15;font-weight:600;border-radius:14px}
+.plans label:hover input:not(:checked)+span{background:var(--blue)}
+.plans input:checked+span{background:#fff;color:var(--navy)}
+.plans input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.big small{font-size:.44em;letter-spacing:-.03em}
+.what{margin-top:12px;font-size:17px;line-height:1.4;min-height:1.4em}
+
+.stage{position:relative;height:clamp(340px,100svh - 478px,600px);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:0}
+.stage.held{cursor:grabbing}
+.layer{position:absolute;inset:0;color:#fff;pointer-events:none;overflow:hidden}
+.layer svg{position:absolute;inset:0;width:100%;height:100%}
+.layer text{font-size:15px;font-weight:500;fill:currentColor}
+.layer .strong{font-size:17px;font-weight:700}
+#lit{color:var(--navy);background:linear-gradient(#b9f7f1,#7fdcf6 46%,#4fb2f1)}
+.read{position:absolute;left:max(var(--edge),88px);bottom:58px;right:20px}
+.big{font-size:calc(clamp(76px,min(12vw,15svh),212px)*var(--fit,1));line-height:.86;font-weight:700;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:-.035em}
+.who{font-size:19px;line-height:24px;font-weight:600;margin-bottom:6px}
+.say{margin-top:20px;font-size:21px;line-height:1.35;font-weight:500}
+.say b{font-weight:700}
+.three{position:absolute;left:max(var(--edge),88px);top:14px;display:flex;gap:44px;font-size:17px;line-height:1.3;font-weight:500}
+.three small{display:block;font-size:17px}
+.three b{display:block;font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#beam{position:absolute;left:-1px;top:0;width:2px;background:#fff;pointer-events:none;will-change:transform}
+#knob{position:absolute;left:-17px;top:-17px;width:34px;height:34px;pointer-events:none;will-change:transform}
+#knob::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 5px 16px rgb(3 27 60/.45);transition:background .3s,scale .25s}
+.quest #knob::before{background:var(--apricot)}
+.held #knob::before{scale:1.22}
+.stage:focus-visible #knob::before{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 4px var(--navy)}
+#date{position:absolute;left:0;top:0;font-size:17px;line-height:22px;font-weight:700;white-space:nowrap;pointer-events:none}
+.strip{display:flex;justify-content:space-between;gap:4px 32px;padding:10px var(--edge) 20px;font-size:17px;line-height:1.4}
+#hint{font-weight:700}
+#hero details{border:0;padding:0 var(--edge) 16px;margin-top:-12px}
+#hero summary{min-height:44px;padding:8px 0;font-size:17px;letter-spacing:0;justify-content:flex-start;gap:12px}
+.explain{display:grid;grid-template-columns:5fr 6fr;gap:20px 64px;align-items:start;padding-top:8px;font-size:17px}
+.explain p+p{margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.3}
+caption{text-align:left;font-weight:700;padding-bottom:6px}
+th,td{padding:7px 0 7px 10px;text-align:right;border-bottom:1px solid rgb(127 170 214/.5);vertical-align:bottom}
+tr>:first-child{text-align:left;padding-left:0;font-weight:400}thead th,thead tr>:first-child{font-weight:700}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;margin-top:16px}
+noscript p{padding:16px var(--edge) 0;max-width:46em}
+
+
+/* What was put in: filled cards are in accounts, the outlined card has not arrived yet. Each gift is one row that opens */
+#learn{scroll-margin-top:0;padding:clamp(48px,5vw,80px) 16px 0;max-width:1720px;margin-inline:auto}
+#learn>h2{padding-inline:clamp(4px,3.4vw,52px)}
+.groups{display:grid;gap:16px}
+.group{border-radius:32px;padding:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:3fr 9fr;gap:20px 48px}
+.group :is(h2,h3){font-size:clamp(32px,3vw,44px);line-height:1.05;letter-spacing:-.035em}
+.group :is(h2,h3)+p,.group .fb>p{margin-top:12px;max-width:22em}
+.cash{background:var(--blue);color:#fff;--rule:2px solid rgb(255 255 255/.32)}
+.stock{background:var(--aqua);color:var(--navy);--rule:2px solid rgb(4 38 79/.2)}
+.committed{border:2px dashed var(--water);color:var(--ink);--rule:2px dashed #a9c6e6}
+/* Employers: solid and quiet. Wide screens show five and a button; .open shows the rest */
+.employers{background:var(--shallow);color:var(--ink);--rule:2px solid var(--line)}
+.employers .more-btn{display:inline-flex;align-items:center;min-height:52px;margin:8px 0 24px;padding:10px 26px;border-radius:26px;background:#fff;font-weight:700}
+.employers .more-btn:hover{background:var(--aqua)}
+.employers .last{padding-top:16px;border-top:var(--rule);font-size:18px}.last p+p{margin-top:8px}
+@media screen and (min-width:641px){.employers:not(.open) .gives>li:nth-child(n+6){display:none}}
+.gives{list-style:none;padding:0}
+.gives li+li{border-top:var(--rule)}
+.give{border:0}
+.give summary{display:grid;grid-template-columns:168px minmax(0,1fr) 20px;gap:4px 20px;min-height:84px;padding:16px 0;font-size:18px;font-weight:400;letter-spacing:0;line-height:1.4}
+.gives li:first-child summary{padding-top:4px}
+.give summary:hover{color:inherit}.give summary:hover b{text-decoration:underline;text-underline-offset:.2em}
+.give .amt{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.give .by b,.give .by span{display:block}.give .by b{font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.give .worth{font-weight:600}
+.give .by b{text-wrap:balance}.give summary::after{align-self:start;margin-top:8px}
+.give summary::after,.sum summary::after,#hero summary::after{background:linear-gradient(currentColor,currentColor) center/20px 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 20px no-repeat}
+.give .more{padding:0 40px 20px 188px;font-size:18px;line-height:1.45;max-width:52em;display:block;margin:0}
+.more p+p{margin-top:10px}
+.where{font-weight:700}
+.where.yes{display:inline-block;padding:5px 14px;border-radius:16px;background:#fff;color:var(--navy);font-size:17px}
+.more .src+.src{margin-top:0}
+.src a{display:flex;flex-wrap:wrap;gap:0 .3em;align-items:center;min-height:44px}.src span{display:inline-block}
+.cash :focus-visible,.sum :focus-visible{outline-color:#fff}
+.sum{background:var(--navy);color:#fff;border-radius:32px;margin-top:clamp(28px,3.4vw,48px);padding:clamp(26px,3.4vw,52px)}
+.sum h3{font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.03em}
+.sum h3+p{margin-top:6px}
+.eq{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px 40px;margin-top:26px}
+.eq div{font-size:21px;line-height:1.3;font-weight:600}
+.eq b{display:block;font-size:clamp(44px,5.4vw,88px);line-height:1;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-bottom:8px;white-space:nowrap}
+.eq span{display:block;font-size:18px;font-weight:400;margin-top:4px;max-width:20em}
+.sum .foot{display:flex;flex-wrap:wrap;gap:0 48px;justify-content:space-between;align-items:center;margin-top:26px;padding-top:14px;border-top:2px solid rgb(255 255 255/.3)}
+.foot a{line-height:44px;font-weight:600}
+.sum details{border:0}
+.sum summary{min-height:44px;padding:8px 0;font-size:19px;letter-spacing:0;justify-content:flex-start;gap:14px}
+.sum summary:hover,#hero summary:hover{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.sum summary::after,#hero summary::after{width:14px;height:14px;background-size:14px 2px,2px 14px}
+.sum details .a{padding-bottom:4px;max-width:44em}
+#more-gifts{border:0}
+#more-gifts[open]>.groups{margin-top:16px}
+#more-gifts>summary{justify-content:center;gap:14px;min-height:72px;padding:14px 24px;border-radius:32px;background:var(--shallow);font-size:21px;letter-spacing:0;color:var(--ink)}
+#more-gifts>summary:hover{background:var(--aqua)}
+#more-gifts>summary::after{width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 18px no-repeat}
+.give[open] summary::after{background-size:20px 3px,0 0}
+.sum [open] summary::after,#hero [open] summary::after,#lesson [open] summary::after{background-size:14px 2px,0 0}
+#more-gifts[open]>summary::after{background-size:18px 3px,0 0}
+#more-gifts .hide,#more-gifts[open] .show{display:none}#more-gifts[open] .hide{display:inline}
+
+/* 18 years */
+.tile{border-radius:32px;padding:clamp(28px,3.4vw,52px);overflow:hidden;scroll-margin-top:calc(var(--bar) + 16px);display:grid;grid-template-columns:5fr 6fr;gap:28px 64px;align-items:center}
+.tile p{text-wrap:pretty}
+.time{background:var(--shallow);color:var(--navy)}
+.time h2+p{margin-top:16px;max-width:30em}
+.ends{font-size:17px;font-weight:700}
+.ends:last-of-type{text-align:right}
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.years div{position:relative;height:clamp(48px,6.4vw,104px);width:100%;background:#b4e2fa;border-radius:12px;overflow:hidden;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.years i{position:absolute;inset:0 auto 0 0;background:var(--ocean)}
+.years em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal}
+.years em.on{color:#fff}
+.far{margin-top:18px;font-weight:600}
+
+/* What early accounts could have today */
+#early{padding:clamp(48px,5vw,80px) var(--edge) 0;scroll-margin-top:0}
+.asat{margin-top:14px;font-size:17px}
+.three-ways{list-style:none;padding:0;margin-top:clamp(28px,3.4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px}
+.three-ways div p+p{margin-top:10px}
+.three-ways li{border-top:3px solid var(--navy);padding-top:18px}
+.three-ways h3{font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.held{font-size:clamp(44px,4.6vw,68px);line-height:1;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:10px 0 14px;color:var(--ocean)}
+.held small{display:inline-block;font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.still{display:flex;gap:20px 64px;align-items:center;justify-content:space-between;margin-top:clamp(28px,3.4vw,44px);padding:28px 0;border-block:2px solid var(--line)}
+.still p+p{margin-top:6px}.still .act{margin:0;flex:none}
+
+/* 1. What is a Trump Account */
+.facts{margin-top:14px;font-size:17px}.facts a{display:inline-block;line-height:44px}
+/* 2. How to claim */
+#claim{background:var(--shallow);color:var(--navy);display:block}
+#claim ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;counter-reset:s}
+#claim li{counter-increment:s;border-top:3px solid var(--navy);padding-top:18px}
+#claim li::before{content:counter(s);display:block;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.045em}
+#claim h2{font-size:25px;line-height:1.2;letter-spacing:-.02em;margin:12px 0 8px}
+#claim .go{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:30px}
+#claim .go .act{margin:0}#claim .go a:not(.act){display:inline-block;line-height:44px;font-weight:600}
+#claim .safe{margin-top:18px;font-size:17px;max-width:52em}
+/* 3. Compounding lesson. Real history, kept apart from the tracker by its white tile and dashed edge */
+#lesson{border:2px dashed var(--water);background:#fff;align-items:start}
+#lesson h2+p{margin-top:16px;max-width:30em}
+#lesson fieldset{border:0;padding:4px;margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--shallow);border-radius:18px}
+#lesson .two{grid-template-columns:repeat(2,1fr);margin-top:10px}#lesson .two span{min-height:46px}
+#lesson legend{font-weight:700;margin-bottom:8px;padding:0}
+#lesson .pick{position:relative}
+#lesson .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#lesson .pick>span{display:grid;place-items:center;text-align:center;min-height:68px;padding:8px 4px;border-radius:14px;font-size:17px;line-height:1.25;font-weight:600}
+#lesson .pick b{font-size:21px;font-variant-numeric:tabular-nums}
+#lesson .pick input:checked+span{background:var(--navy);color:#fff}
+#lesson .pick input:focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}
+#lesson .total{font-size:clamp(56px,6.4vw,92px);line-height:1;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#lesson .total+p{font-weight:600;margin-top:6px}
+#bars{position:relative;height:280px;margin-top:20px;display:grid;grid-template-columns:repeat(18,1fr);gap:clamp(3px,.5vw,8px);align-items:end;border-bottom:2px solid var(--navy)}
+#bars>i{position:relative;display:flex;flex-direction:column-reverse;gap:2px;height:100%}
+#bars u{display:block;text-decoration:none;flex:none;border-radius:2px}
+#bars .a{background:var(--navy)}#bars .b{background:var(--water)}#bars .c{background:var(--sky);box-shadow:inset 0 0 0 2px var(--navy)}
+#bars s{position:absolute;left:calc(clamp(3px,.5vw,8px)/-2);right:calc(clamp(3px,.5vw,8px)/-2);border-top:2px dotted var(--navy)}
+#bars .later u{background:none;box-shadow:inset 0 0 0 1px #6f9cc9}
+#lesson .note{margin-top:14px}
+#lesson input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--navy);cursor:pointer}
+#lesson .axis{display:flex;justify-content:space-between;font-size:17px;font-weight:700}
+#lesson .parts{list-style:none;padding:0;margin-top:14px;display:grid;gap:6px}
+#lesson .parts li{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+#lesson .parts i{width:18px;height:18px;border-radius:4px}
+#lesson .wide{grid-column:1/-1}
+@media(min-width:641px){#lesson .show{position:relative}#lesson .show .head{position:absolute;left:0;top:0;z-index:1}#lesson #bars{height:400px;margin-top:0}}
+#lesson .fine{font-size:17px}#lesson .fine a{padding:12px 0}
+#lesson details{border:0}
+#lesson summary{min-height:44px;padding:6px 0;font-size:19px;letter-spacing:0;justify-content:flex-start;gap:14px}
+#lesson summary::after{width:14px;height:14px;background-size:14px 2px,2px 14px}
+#lesson .a{max-width:none;padding-right:0;font-size:17px}#lesson .a>p{max-width:52em}
+
+@media(min-width:981px){.three-ways{row-gap:0}.three-ways li{display:grid;grid-row:span 3;grid-template-rows:subgrid}}
+@media(max-width:980px){.three-ways{grid-template-columns:1fr}}
+@media(max-width:980px){#claim ol{grid-template-columns:1fr}}
+@media(max-width:640px){#claim ol{gap:16px;margin-top:22px}#claim h2{font-size:22px}#claim li{display:grid;grid-template-columns:44px 1fr;padding-top:14px}#claim li::before{grid-row:1/3}#claim h2{margin:4px 0 6px}#claim .act{width:100%;text-align:center}#lesson{gap:22px}#lesson .total{font-size:52px}#bars{height:180px;margin-top:14px}}
+
+/* Families: both sides open, side by side */
+#families{padding:clamp(40px,4.4vw,72px) 16px 16px;max-width:1720px;margin-inline:auto}
+#families>h2{padding-inline:clamp(4px,3.4vw,52px)}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(28px,3.4vw,48px)}
+.door{border-radius:32px;padding:clamp(24px,3.4vw,52px);display:flex;flex-direction:column;align-items:flex-start}
+.door h3{font-size:clamp(32px,3.6vw,50px);line-height:1.04;font-weight:700;letter-spacing:-.035em}
+.door .act{margin-top:auto}
+.panel{margin:20px 0 28px;font-size:21px;line-height:1.45;max-width:30em}
+.panel p+p{margin-top:14px}
+.child{background:var(--apricot)}
+.grown{background:var(--ocean);color:#fff}
+.grown .act{background:#fff;color:var(--navy)}
+.grown .act:hover{background:var(--aqua)}
+
+/* Questions */
+/* A heading or a note on the left, answers on the right */
+.split{padding:clamp(48px,5vw,80px) var(--edge);display:grid;grid-template-columns:4fr 7fr;gap:28px 64px;align-items:start;scroll-margin-top:var(--bar)}
+.split.tint{background:var(--shallow)}
+.split .big-say p{max-width:36em;text-wrap:pretty}.split .big-say p+p{margin-top:22px}.each{display:block;padding:9px 0;border-bottom:2px solid var(--line)}.each:first-of-type{margin-top:8px;border-top:2px solid var(--line)}.split .big-say p:first-child{font-size:1.18em;line-height:1.4;font-weight:600}.split .big-say .from{display:block;font-size:17px;font-weight:400}.split .big-say .from a{padding:13px 0}
+#truth h2+p{margin-top:16px;max-width:18em}
+.from a{padding:11px 0}
+.about-us p+p{margin-top:10px}.about-us a{padding:11px 0}
+details{border-bottom:2px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:84px;padding:14px 0;font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.015em;cursor:pointer;list-style:none}
+.list>details:first-child>summary{padding-top:4px;min-height:74px}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--blue)}
+summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(var(--blue),var(--blue)) center/20px 3px no-repeat,linear-gradient(var(--blue),var(--blue)) center/3px 20px no-repeat}
+details[open] summary::after{background-size:20px 3px,0 0}
+.a{padding:0 40px 28px 0;max-width:36em}
+.a p+p{margin-top:8px}
+.a a,.src a{vertical-align:baseline}.a p a{padding:11px 0}
+
+@media (max-width:1180px){.three{gap:28px}.three b{font-size:38px}}
+@media (max-width:980px){
+  .explain,.tables{grid-template-columns:1fr}
+  .top{grid-template-columns:1fr;gap:18px}
+  .tile{grid-template-columns:1fr}
+  .years div{height:clamp(48px,11vw,92px)}
+  .group{grid-template-columns:1fr}
+  .eq{grid-template-columns:1fr;gap:22px}
+  .give summary{grid-template-columns:150px minmax(0,1fr) 20px}.give .more{padding-left:170px}
+  .split{grid-template-columns:1fr}.about-us{order:1}
+  .stage{height:clamp(340px,100svh - 600px,560px)}
+}
+@media (max-width:640px){
+  .top{padding-top:0;padding-bottom:6px;gap:14px}
+  .top .lead{font-size:18px;margin-top:10px;line-height:1.35}
+  .plans span{min-height:44px}
+  .what{margin-top:8px;min-height:2.8em}
+  .stage{height:clamp(314px,100svh - 530px,480px)}
+  .read,.three{left:76px}
+  .read{bottom:43px;right:42px}
+  .big{font-size:calc(min(74px,19vw)*var(--fit,1))}
+  .who{font-size:17px;line-height:22px;margin-bottom:4px}
+  .say{font-size:17px;margin-top:8px;line-height:1.3;min-height:2.6em}
+  .three{display:grid;gap:4px;top:0;font-size:17px;line-height:1.2}
+  .three p{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+  .three b{font-size:26px;min-width:5em;grid-row:1/3}
+  .three.long b{font-size:20px}
+  #hero details{margin-top:-6px}
+  th,td{padding-left:6px}
+  .strip{display:block;padding-bottom:14px}
+  .strip p+p{margin-top:4px}
+  .tile,.door{border-radius:26px;padding:26px 22px}
+  #learn{padding:44px 10px 0}
+  #learn>h2{padding-inline:12px}
+  .groups{gap:10px}
+  .give summary{grid-template-columns:minmax(0,1fr) 20px;gap:0 16px;padding:14px 0}
+  .give .amt{font-size:26px}.give .by{grid-column:1}.give summary::after{grid-area:1/2/3/3}
+  .give .more{padding:0 0 18px}
+  .group,.sum{border-radius:26px;padding:26px 22px}
+  .sum{margin-top:24px}#more-gifts{margin-top:0}
+  #families{padding:32px 10px 10px}
+  #families>h2{padding-inline:12px}
+  .doors{grid-template-columns:1fr;gap:10px}
+  .door .act{width:100%;text-align:center}
+  .years{gap:6px}
+  .a{padding-right:0}
+  summary{font-size:22px}
+}
+/* Phones: one idea at a time. A closed part ([data-fold]) opens with a tap. Only on screens, so paper always gets everything */
+.phone-only{display:none}#extra{display:contents}#extraTop:empty{display:none}
+@media screen and (max-width:640px){
+  .wide-only,[data-fold]:not(.open) .fb,#lesson:not(.open) #extra,.list[data-fold]:not(.open)>details:nth-of-type(n+4){display:none}
+  p.phone-only,div.phone-only{display:block}span.phone-only{display:inline}
+  .tap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;cursor:pointer}
+  .tap[aria-expanded]::after,#pick::after,.more-btn::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 18px no-repeat}
+  [data-fold].open .tap::after,.more-btn[aria-expanded=true]::after{background-size:18px 3px,0 0}
+  .more-btn{display:flex;justify-content:center;align-items:center;gap:14px;width:100%;min-height:56px;margin-top:20px;padding:10px 20px;border-radius:28px;background:var(--shallow);font-weight:700}
+  .tint .more-btn{background:#fff}
+
+  .a p a,.from a{padding:12px 0}
+  #early{padding:40px 22px 0}
+  .three-ways{grid-template-columns:1fr;gap:22px;margin-top:24px}.three-ways li{border-top:2px solid var(--line);padding-top:18px}
+  .held{font-size:46px;margin:4px 0 8px}
+  .still{display:block;margin-top:22px;padding:22px 0 0;border-bottom:0}.still p+p{margin-top:12px}.still .act{margin-top:22px;width:100%;text-align:center}
+
+
+  #claim ol{gap:0}#claim h2{display:none}#claim li{border-top:2px solid var(--line);padding:14px 0;align-items:center}#claim li::before{grid-row:auto}#claim li p{font-size:19px;line-height:1.4}
+  .help{margin-top:14px}.help .tap{font-weight:700;min-height:52px;text-align:left}.open>#helpBox{display:grid;gap:10px;padding-bottom:8px}#helpBox a{display:inline-block;padding:11px 0}#claim .safe{margin-top:10px}
+
+  .group[data-fold]{gap:0;padding:20px 22px}.group[data-fold]{position:relative}.group[data-fold] .tap[role]::before{content:"";position:absolute;inset:0}
+  .group[data-fold].open .tap[role]::before{bottom:auto;height:96px}
+  .group[data-fold] :is(h2,h3){font-size:30px}.count{font-size:18px}.group .fb>p{margin-top:8px}.group.open .gives{margin-top:18px}
+  .employers .more-btn{display:none}.employers .last{padding-top:18px}
+  .count.count{margin-top:0}
+  .sum h3{font-size:26px}.eq{gap:0;margin-top:14px}.eq div{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:12px 0;font-size:18px}.eq div+div{border-top:2px solid rgb(255 255 255/.2)}
+  .eq b{font-size:30px;letter-spacing:-.035em;margin:0;order:2}.eq span{order:3;grid-column:1/-1;max-width:none;font-size:17px;line-height:1.4;margin:0}
+  .sum .more-btn{background:none;justify-content:flex-start;min-height:44px;margin:0;padding:0;font-weight:600}.sum .foot{display:block;margin-top:6px;padding-top:12px;font-size:17px}
+
+  #time{gap:20px}
+  .years{grid-template-columns:repeat(9,1fr);gap:5px;margin:4px 0}.years div{height:32px;border-radius:8px;font-size:17px}
+  .time h2,#lesson h2{font-size:28px}.time>div:last-child{display:grid;grid-template-columns:1fr 1fr}.time .years{grid-column:1/-1;grid-row:1}
+  .time h2+p{margin-top:12px}.far{margin-top:10px}
+  #lesson .more-btn{margin-top:0}[data-fold].open #extra{display:grid;gap:20px}#extraTop{display:grid;gap:14px}#lesson #extraTop>*{margin:0}
+
+  #lesson h2+p{margin-top:12px}#lesson fieldset{margin-top:12px}
+  summary{font-size:20px;min-height:72px}.split{padding:40px 22px;gap:18px}#truth h2+p{margin-top:10px}
+  .door{padding:16px 22px;display:block}.door h3{font-size:26px}.door .tap{min-height:52px}.door .panel{margin:10px 0 22px;font-size:19px}.door .act{margin:0 0 10px}
+  .door[data-fold]{position:relative}.door:not(.open) .tap[role]::before{content:"";position:absolute;inset:0}
+
+  /* The number sits above the chart, so nothing is written on the water except two labels */
+  #tracker{position:relative}
+  #pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 20px;border-radius:24px;background:var(--water);font-weight:600;font-size:18px;text-align:left}
+  #plans{display:none}
+  .choosing #plans{display:grid;grid-template-columns:1fr;position:absolute;z-index:3;left:0;right:0;top:54px;box-shadow:0 18px 40px rgb(3 27 60/.5)}
+  .choosing #plans span{min-height:52px;font-size:18px}.choosing #pick::after{background-size:18px 3px,0 0}
+  .what{min-height:0}.what.plain{display:none}
+}
+@media (max-width:640px) and (min-height:481px){
+  .stage{--zone:166;height:clamp(420px,100svh - 406px,560px)}
+  .read,.three{left:20px;right:20px;top:10px;bottom:auto}
+  .big{font-size:calc(min(80px,21vw)*var(--fit,1))}
+  .who{font-size:18px}.say{margin-top:10px;font-size:18px}
+  .three{top:12px;gap:8px}.three b{font-size:28px}
+  .three p::before{content:"";grid-row:1/3;width:16px;height:16px;border-radius:5px;border:2px solid #fff;background:var(--c)}
+  .three p{grid-template-columns:16px auto 1fr;--c:#0b4a98}.three p:nth-child(2){--c:#f2ffff}.three p:nth-child(3){--c:#7fdcf6}
+}
+@media (forced-colors:active){.plans input:checked+span,#lesson .pick input:checked+span{outline:3px solid}}
+@media (min-width:981px){html[lang=es] .top{padding-top:4px;padding-bottom:12px}}
+@media (max-width:379px){
+  .stage{height:clamp(366px,100svh - 530px,480px)}.read{right:32px}
+  @media (min-height:481px){.stage{--zone:200;height:clamp(456px,100svh - 340px,580px)}.read{right:20px}.three{gap:6px}.three p{column-gap:8px}.three b{font-size:23px;min-width:4.7em}.three small{letter-spacing:-.02em}}
+  #numbers,#lesson table{letter-spacing:-.03em}th,td{padding-left:3px}
+  #lesson .pick b{font-size:18px}#lesson .pick>span{padding:8px 0}#lesson{padding-inline:16px}
+}
+@media (max-width:350px){.explain{margin-right:-14px}#numbers{letter-spacing:-.055em}th,td{padding-left:1px}}
+/* A short window, such as a phone on its side: the chart never gets taller than the space under the bar */
+@media (max-height:480px){.stage{height:max(250px,100svh - var(--bar) - 12px)}}
+/* Paper: no controls, every answer open, cards kept whole */
+@media print{
+  #plans,.what,.stage,#hint,#lesson fieldset,#lesson input,#more-gifts>summary,#hero summary,.foot a,.employers .more-btn{display:none!important}
+  .help:has(#helpBox>*){display:block!important}.help .tap{font-weight:700}
+  details::details-content{content-visibility:visible;display:block;height:auto}
+  .group,.sum,.door,.time,#claim,details{break-inside:avoid}#lesson{break-inside:auto}
+  h2,h3,summary{break-after:avoid}summary::after{display:none!important}body{font-size:15px}
+}
+#lesson .parts i.a{background:var(--navy)}#lesson .parts i.b{background:var(--water)}#lesson .parts i.c{background:var(--sky);box-shadow:inset 0 0 0 2px var(--navy)}#lesson .parts i:not([class*=a]):not([class*=b]):not([class*=c]){border:2px dotted var(--navy)}
+
+@media (max-width:980px){.what-facts dl{grid-template-columns:1fr;gap:20px}}
+@media (max-width:640px){
+  .about-us a{padding:12px 0}
+  .intro{padding:4px var(--edge) 24px}#hero .way{padding-top:4px}
+  .intro h1{margin-top:2px}.intro .lead{margin-top:12px;font-size:18px}
+  .what-facts{padding:22px 22px 0}.what-facts dl{gap:0}
+}
+@media screen and (max-width:640px){
+  .what-facts dl>div{border-top:0;border-bottom:2px solid var(--line);padding:10px 0}
+  .what-facts dt{font-size:20px}.what-facts dl .tap{min-height:48px}.what-facts dd{margin:2px 0 6px}
+}
+</style>
+<noscript><style>
+body:has(#b:checked) .g0{display:none}body:has(#b:checked) .g1{display:inline}body:has(#b:checked) :is(p,div).g1{display:block}
+body:has(#b:checked) .given li.g0{display:none}body:has(#b:checked) .given li.g1{display:grid}
+.employers .gives>li{display:list-item!important}
+@media(max-width:860px){#nav{display:flex!important;position:static!important;grid-area:3/1/4/4!important;flex-flow:row wrap!important;gap:0 20px!important;padding:0!important;box-shadow:none!important}#nav a{font-size:17px!important;line-height:44px!important}.bar{height:auto!important;grid-template-rows:44px 26px auto!important}header{position:static!important}}
+@media(max-width:640px){.fb:not(.js),.list>details{display:block!important}#extra{display:grid!important;gap:20px}.wide-only{display:inline!important}.phone-only,.more-btn,#pick{display:none!important}}
+.js{display:none!important}
+</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to the page</a>
+
+<header id="header">
+  <div class="bar">
+    <a class="name" href="../" data-t="name">My Trump Account Tracker</a>
+    <p class="indep" data-t="indep">Independent. Not a government site.</p>
+    <nav id="nav" aria-label="Main" data-label="js.nav">
+      <a href="../what-it-is/" data-t="n2">What it is</a>
+      <a href="../how-to-claim/" data-t="n3">How to claim</a>
+      <a href="../who-is-giving/" data-t="n5">Who is giving</a>
+      <a href="../questions/" data-t="n4">Questions</a>
+    </nav>
+    <div class="lang js">
+      <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" lang="es" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+    <button type="button" class="menu js" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline:0">
+  <div class="intro">
+    <a class="back" href="../" data-t="back">Back to today's value</a>
+    <h1 data-t="l.h">Growth can grow, too.</h1>
+    <p class="lead" data-t="l.why">$1,000 that grows 6% gains $60. The next year, the $60 can grow too. That is compounding. Losses work the same way.</p>
+    <a class="act" href="../how-to-claim/" data-t="claimBtn">How to claim one</a>
+  </div>
+
+  <div class="tiles">
+    <section class="tile" id="lesson" data-fold>
+      <div>
+        <h2 data-t="l.what">What did real 18-year periods do?</h2>
+        <p data-t="l.label"><b>Past market history. Not a forecast.</b> <span class="wide-only">The poor example barely kept up with rising prices.</span></p>
+        <fieldset class="js"><legend class="sr" data-t="l.period">Choose a period</legend>
+          <label class="pick"><input type="radio" name="period" value="poor"><span><span data-t="l.poor">Poor</span><b></b></span></label>
+          <label class="pick"><input type="radio" name="period" value="middle" checked><span><span data-t="l.middle">Middle</span><b></b></span></label>
+          <label class="pick"><input type="radio" name="period" value="strong"><span><span data-t="l.strong">Strong</span><b></b></span></label>
+        </fieldset>
+        <fieldset class="two js" data-move="extraTop"><legend class="sr" data-t="l.money">Choose what goes in</legend>
+          <label class="pick"><input type="radio" name="money" value="once" checked><span data-t="l.once">$1,000 once</span></label>
+          <label class="pick"><input type="radio" name="money" value="plus"><span data-t="l.plus">Add $200 a year</span></label>
+        </fieldset>
+      </div>
+      <div class="js show">
+        <div class="head"><p class="total" id="lessonTotal"></p><p id="lessonNow"></p></div>
+        <div id="bars" aria-hidden="true"></div>
+        <input type="range" id="lessonYear" min="1" max="18" value="18" aria-labelledby="lessonNow" data-move="extraTop">
+        <p class="axis" aria-hidden="true"><span data-t="l.y1">Year 1</span><span data-t="l.y18">Year 18</span></p>
+        <ul class="parts" id="lessonParts"></ul>
+        <p class="note" id="lessonNote"></p>
+        <p class="fine" id="lessonScale" data-move="extraTop"></p>
+        <p class="sr" id="lessonLive" aria-live="polite"></p>
+      </div>
+      <button type="button" class="phone-only more-btn" data-more="js.more" data-less="js.less"></button>
+      <div class="fb" id="extra"><div id="extraTop"></div>
+      <div class="wide fine"><p data-t="l.basis">After inflation, in day-one buying power. No taxes or fees are taken out. SpaceX shares are left out. 81 periods, 1928 to 2025.</p><p data-t="l.credit">Returns: <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">Aswath Damodaran, NYU Stern</a>. Inflation: <a href="https://fred.stlouisfed.org/series/CPIAUCNS">U.S. Bureau of Labor Statistics</a>.</p></div>
+      <details class="wide" id="lessonMore"><summary data-t="l.about">How this was worked out</summary><div class="a"><p data-t="l.fine">These are real results for an index of large U.S. companies, with dividends reinvested. We ranked every 18-year period by what $1,000 became. Poor is the lowest, middle is the one in the center, and strong is the highest. The same three periods are used for both choices. The yearly $200 goes in at the end of each year and rises with prices, so it is not the same as Holiday gifts. Growth on the growth is worked out from the average yearly rate.</p><div class="tables" data-t="l.table"><table><caption>$1,000 once</caption><thead><tr><th scope="col">Year</th><th scope="col">Poor<br>1964–1981</th><th scope="col">Middle<br>1977–1994</th><th scope="col">Strong<br>1982–1999</th></tr></thead><tbody><tr><th scope="row">0</th><td>$1,000</td><td>$1,000</td><td>$1,000</td></tr><tr><th scope="row">3</th><td>$1,106</td><td>$891</td><td>$1,396</td></tr><tr><th scope="row">6</th><td>$1,215</td><td>$1,059</td><td>$2,096</td></tr><tr><th scope="row">9</th><td>$1,515</td><td>$1,611</td><td>$2,685</td></tr><tr><th scope="row">12</th><td>$1,009</td><td>$2,135</td><td>$3,793</td></tr><tr><th scope="row">15</th><td>$1,015</td><td>$3,096</td><td>$5,947</td></tr><tr><th scope="row">18</th><td>$1,087</td><td>$3,416</td><td>$11,572</td></tr></tbody></table><table><caption>Add $200 a year</caption><thead><tr><th scope="col">Year</th><th scope="col">Poor<br>1964–1981</th><th scope="col">Middle<br>1977–1994</th><th scope="col">Strong<br>1982–1999</th></tr></thead><tbody><tr><th scope="row">0</th><td>$1,000</td><td>$1,000</td><td>$1,000</td></tr><tr><th scope="row">3</th><td>$1,672</td><td>$1,505</td><td>$2,041</td></tr><tr><th scope="row">6</th><td>$2,393</td><td>$2,422</td><td>$3,704</td></tr><tr><th scope="row">9</th><td>$3,666</td><td>$4,397</td><td>$5,357</td></tr><tr><th scope="row">12</th><td>$3,067</td><td>$6,478</td><td>$8,207</td></tr><tr><th scope="row">15</th><td>$3,650</td><td>$10,078</td><td>$13,621</td></tr><tr><th scope="row">18</th><td>$4,492</td><td>$11,728</td><td>$27,240</td></tr></tbody></table></div></div></details>
+      </div>
+    </section>
+    <section class="card wait" id="waiting">
+      <div><h2 data-t="wait.h">Waiting could cost years of growth.</h2><div data-t="wait.t"><p>In the middle 18-year period, $1,000 added at birth became $3,416. The same buying power added at age 9 became $2,121.</p><p>Starting at birth came out ahead in 70 of 81 periods from 1928 to 2025.</p></div></div>
+      <div><div class="row"><p><span data-t="wait.a">Added at birth</span><b>$3,416</b></p><div class="track" aria-hidden="true"><i style="width:29.27%"></i><i style="width:calc(70.73% - 2px)"></i></div></div><div class="row"><p><span data-t="wait.b">Added at age 9</span><b>$2,121</b></p><div class="track" aria-hidden="true"><i style="width:29.27%"></i><i style="width:calc(32.82% - 2px)"></i></div></div>
+      <p class="key" aria-hidden="true"><i></i><span data-t="wait.put">Put in</span><i></i><span data-t="wait.grew">Growth</span></p>
+        <p class="hist" data-t="wait.n">Past market history, after inflation. Not a forecast.</p></div>
+    </section>
+    <section class="tile time" id="time">
+      <div>
+        <h2 data-t="timeH">18 years is a long time.</h2>
+        <p data-t="timeP">Each box is one year. The dark part is how much time has passed. <span class="wide-only">The rest has not happened yet.</span></p>
+        <p class="far" data-t="far">So far, 5 months since the first deposits.</p>
+      </div>
+      <div>
+        <p class="ends" data-t="day1">Day one</p>
+        <div class="years" id="years" aria-hidden="true"><div><i style="width:46.82%"></i><em class="on" style="right:53.18%">1</em></div><div><em class="" style="">2</em></div><div><em class="" style="">3</em></div><div><em class="" style="">4</em></div><div><em class="" style="">5</em></div><div><em class="" style="">6</em></div><div><em class="" style="">7</em></div><div><em class="" style="">8</em></div><div><em class="" style="">9</em></div><div><em class="" style="">10</em></div><div><em class="" style="">11</em></div><div><em class="" style="">12</em></div><div><em class="" style="">13</em></div><div><em class="" style="">14</em></div><div><em class="" style="">15</em></div><div><em class="" style="">16</em></div><div><em class="" style="">17</em></div><div><em class="" style="">18</em></div></div>
+        <p class="ends" data-t="age18">Age 18</p>
+      </div>
+    </section>
+  </div>
+<nav class="next" aria-label="More pages" data-label="more">
+  <a href="../what-it-is/" data-t="whatH">What is a Trump Account?</a>
+  <a href="../how-to-claim/" data-t="claimH">How to claim one</a>
+  <a href="../who-is-giving/" data-t="n5">Who is giving</a>
+  <a href="../questions/" data-t="h.q">Questions and true or false</a>
+  <a href="../tracker/" data-t="track.h">Compare three examples</a>
+  <a href="../" data-t="today">Today's value</a>
+</nav>
+</main>
+
+<footer>
+  <p data-t="f1">My Trump Account Tracker is an independent educational site. It is not run or approved by the U.S. government.</p>
+  <p data-t="est">Estimate only. Not investment advice.</p>
+  <p data-t="f.prices">Prices: Google Finance. December 24, 2026.</p>
+  <p data-t="f4">This is a preview. It has not launched yet.</p>
+</footer>
+
+<script>
+(() => {
+'use strict';
+/* Shared by every page: the words, the language button, the menu and the parts that open. Each page's own script adds to `draws`. */
+const $ = id => document.getElementById(id);
+// Both are filled in by the build. Money is in cents, except in the lesson, which is in whole dollars.
+const D = {"page":"growth","lesson":{"n":81,"trio":{"poor":{"a":1964,"b":1981,"once":[[1000,0,0],[1153,153,0],[1271,255,16],[1106,102,4],[1329,295,34],[1407,353,54],[1215,198,17],[1192,178,14],[1319,282,37],[1515,425,90],[1194,179,15],[788,0,0],[1009,9,0],[1191,176,15],[1039,38,1],[1015,15,0],[1062,60,2],[1243,219,24],[1087,84,3]],"plus":[1000,1353,1692,1672,2209,2538,2393,2547,3018,3666,3090,2238,3067,3822,3532,3650,4019,4905,4492]},"middle":{"a":1977,"b":1994,"once":[[1000,0,0],[872,0,0],[852,0,0],[891,0,0],[1043,42,1],[913,0,0],[1059,58,1],[1248,225,23],[1274,246,28],[1611,490,121],[1888,656,232],[1913,668,245],[2135,783,352],[2682,1025,657],[2450,925,525],[3096,1174,922],[3235,1218,1017],[3462,1288,1174],[3416,1271,1145]],"plus":[1000,1072,1247,1505,1962,1916,2422,3055,3320,4397,5354,5625,6478,8338,7817,10078,10728,11682,11728]},"strong":{"a":1982,"b":1999,"once":[[1000,0,0],[1160,160,0],[1367,338,29],[1396,353,43],[1765,610,155],[2069,783,286],[2096,788,308],[2339,903,436],[2939,1154,785],[2685,1044,641],[3393,1299,1094],[3544,1341,1203],[3793,1410,1383],[3743,1389,1354],[5008,1707,2301],[5947,1893,3054],[7783,2189,4594],[9830,2446,6384],[11572,2623,7949]],"plus":[1000,1360,1803,2041,2780,3459,3704,4334,5645,5357,6970,7481,8207,8299,11304,13621,18027,22969,27240]}},"gift":200,"early":[3416,2121],"ahead":70,"top":{"once":12000,"plus":28000}}};
+const WORDS = {"en":{"growth.desc":"What $1,000 became in real 18-year periods, poor, middle and strong. Past market history. Not a forecast. Independent. Not a government site.","growth.title":"How compounding works | My Trump Account Tracker","js.close":"Close","js.l.aria":"Year {n}: {v}","js.l.barely":"It barely kept up with rising prices.","js.l.dots":"Dotted line: put in.","js.l.growth":"Growth","js.l.left":"Left","js.l.lost":"Lost","js.l.middle":"Of the {n} periods, {half} did worse and {half} did better.","js.l.middlePlus":"{put} was put in. The rest was growth.","js.l.now":"{name} period, {a} to {b}. After {n} years.","js.l.now1":"{name} period, {a} to {b}. After 1 year.","js.l.onGrowth":"Growth on the growth","js.l.onPut":"Growth on the $1,000","js.l.poor":"This was the poorest of {n} periods.","js.l.poorPlus":"Families put in {put} and ended with {end} of buying power.","js.l.put":"Put in","js.l.scale":"Scale: $0 to {v} for all three periods.","js.l.strong":"This was the best of {n} periods. Do not plan on it.","js.less":"Show less","js.menu":"Menu","js.more":"Explore more"},"es":{"age18":"18 años","back":"Volver al valor de hoy","claimBtn":"Cómo reclamar una","claimH":"Cómo reclamar una","day1":"Primer día","est":"Es solo una estimación. No es asesoría de inversión.","f.prices":"Precios: Google Finance. 24 de diciembre de 2026.","f1":"My Trump Account Tracker es un sitio educativo independiente. El gobierno de EE. UU. no lo dirige ni lo aprueba.","f4":"Esta es una vista previa. Aún no se ha lanzado.","far":"Hasta ahora, 5 meses desde los primeros depósitos.","growth.desc":"A cuánto llegaron $1,000 en períodos reales de 18 años: malo, medio y fuerte. Historia pasada del mercado. No es un pronóstico. Independiente. No es un sitio del gobierno.","growth.title":"Cómo funciona el crecimiento compuesto | My Trump Account Tracker","h.q":"Preguntas y verdadero o falso","indep":"Independiente. No es del gobierno.","js.close":"Cerrar","js.l.aria":"Año {n}: {v}","js.l.barely":"Apenas siguió el ritmo del aumento de precios.","js.l.dots":"Línea punteada: aportado.","js.l.growth":"Crecimiento","js.l.left":"Lo que queda","js.l.lost":"Perdido","js.l.middle":"De los {n} períodos, {half} fueron peores y {half} fueron mejores.","js.l.middlePlus":"Se aportaron {put}. El resto fue crecimiento.","js.l.now":"Período {name}, de {a} a {b}. Después de {n} años.","js.l.now1":"Período {name}, de {a} a {b}. Después de 1 año.","js.l.onGrowth":"Crecimiento del crecimiento","js.l.onPut":"Crecimiento de los $1,000","js.l.poor":"Fue el peor de {n} períodos.","js.l.poorPlus":"Las familias aportaron {put} y terminaron con {end} de poder de compra.","js.l.put":"Aportado","js.l.scale":"Escala: $0 a {v} en los tres períodos.","js.l.strong":"Fue el mejor de {n} períodos. No cuentes con eso.","js.less":"Mostrar menos","js.menu":"Menú","js.more":"Explorar más","js.nav":"Principal","l.about":"Cómo se calculó","l.basis":"Después de la inflación, en poder de compra del primer día. No se restan impuestos ni comisiones. No se incluyen las acciones de SpaceX. 81 períodos, de 1928 a 2025.","l.credit":"Rendimientos: \u003ca href=\"https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html\">Aswath Damodaran, NYU Stern\u003c/a>. Inflación: \u003ca href=\"https://fred.stlouisfed.org/series/CPIAUCNS\">U.S. Bureau of Labor Statistics\u003c/a>.","l.fine":"Son resultados reales de un índice de grandes empresas de EE. UU., con los dividendos reinvertidos. Ordenamos todos los períodos de 18 años según a cuánto llegaron $1,000. Malo es el más bajo, medio es el del centro y fuerte es el más alto. Se usan los mismos tres períodos en las dos opciones. Los $200 anuales entran al final de cada año y suben con los precios, así que no son iguales a los Regalos festivos. El crecimiento del crecimiento se calcula con la tasa anual promedio.","l.h":"El crecimiento también puede crecer.","l.label":"\u003cb>Historia pasada del mercado. No es un pronóstico.\u003c/b> \u003cspan class=\"wide-only\">El ejemplo malo apenas siguió el ritmo del aumento de precios.\u003c/span>","l.middle":"Medio","l.money":"Elige lo que se aporta","l.once":"$1,000 una vez","l.period":"Elige un período","l.plus":"Suma $200 al año","l.poor":"Malo","l.strong":"Fuerte","l.table":"\u003ctable>\u003ccaption>$1,000 una vez\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Año\u003c/th>\u003cth scope=\"col\">Malo\u003cbr>1964–1981\u003c/th>\u003cth scope=\"col\">Medio\u003cbr>1977–1994\u003c/th>\u003cth scope=\"col\">Fuerte\u003cbr>1982–1999\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0\u003c/th>\u003ctd>$1,000\u003c/td>\u003ctd>$1,000\u003c/td>\u003ctd>$1,000\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>$1,106\u003c/td>\u003ctd>$891\u003c/td>\u003ctd>$1,396\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">6\u003c/th>\u003ctd>$1,215\u003c/td>\u003ctd>$1,059\u003c/td>\u003ctd>$2,096\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">9\u003c/th>\u003ctd>$1,515\u003c/td>\u003ctd>$1,611\u003c/td>\u003ctd>$2,685\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">12\u003c/th>\u003ctd>$1,009\u003c/td>\u003ctd>$2,135\u003c/td>\u003ctd>$3,793\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">15\u003c/th>\u003ctd>$1,015\u003c/td>\u003ctd>$3,096\u003c/td>\u003ctd>$5,947\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">18\u003c/th>\u003ctd>$1,087\u003c/td>\u003ctd>$3,416\u003c/td>\u003ctd>$11,572\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003ctable>\u003ccaption>Suma $200 al año\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Año\u003c/th>\u003cth scope=\"col\">Malo\u003cbr>1964–1981\u003c/th>\u003cth scope=\"col\">Medio\u003cbr>1977–1994\u003c/th>\u003cth scope=\"col\">Fuerte\u003cbr>1982–1999\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0\u003c/th>\u003ctd>$1,000\u003c/td>\u003ctd>$1,000\u003c/td>\u003ctd>$1,000\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>$1,672\u003c/td>\u003ctd>$1,505\u003c/td>\u003ctd>$2,041\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">6\u003c/th>\u003ctd>$2,393\u003c/td>\u003ctd>$2,422\u003c/td>\u003ctd>$3,704\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">9\u003c/th>\u003ctd>$3,666\u003c/td>\u003ctd>$4,397\u003c/td>\u003ctd>$5,357\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">12\u003c/th>\u003ctd>$3,067\u003c/td>\u003ctd>$6,478\u003c/td>\u003ctd>$8,207\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">15\u003c/th>\u003ctd>$3,650\u003c/td>\u003ctd>$10,078\u003c/td>\u003ctd>$13,621\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">18\u003c/th>\u003ctd>$4,492\u003c/td>\u003ctd>$11,728\u003c/td>\u003ctd>$27,240\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>","l.what":"¿Qué pasó en períodos reales de 18 años?","l.why":"$1,000 que crecen un 6% ganan $60. Al año siguiente, esos $60 también pueden crecer. Eso es el crecimiento compuesto. Las pérdidas funcionan igual.","l.y1":"Año 1","l.y18":"Año 18","more":"Más páginas","n2":"Qué es","n3":"Cómo reclamar","n4":"Preguntas","n5":"Quién aporta","name":"My Trump Account Tracker","skip":"Ir al contenido","timeH":"18 años es mucho tiempo.","timeP":"Cada cuadro es un año. La parte oscura es el tiempo que ha pasado. \u003cspan class=\"wide-only\">El resto aún no ha sucedido.\u003c/span>","today":"El valor de hoy","track.h":"Comparar tres ejemplos","wait.a":"Agregados al nacer","wait.b":"Agregados a los 9 años","wait.grew":"Crecimiento","wait.h":"Esperar podría costar años de crecimiento.","wait.n":"Historia pasada del mercado, después de la inflación. No es un pronóstico.","wait.put":"Aportado","wait.t":"\u003cp>En el período medio de 18 años, $1,000 agregados al nacer llegaron a $3,416. El mismo poder de compra agregado a los 9 años llegó a $2,121.\u003c/p>\u003cp>Empezar al nacer dio mejor resultado en 70 de 81 períodos, de 1928 a 2025.\u003c/p>","whatH":"¿Qué es una Cuenta Trump?"}};
+const DAY = 864e5, draws = [];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width:640px)');
+let lang = 'en';
+
+// The English words are read from the page itself; src/strings.py holds every word in both languages.
+document.querySelectorAll('[data-t]').forEach(e => { WORDS.en[e.dataset.t] = e.innerHTML; });
+document.querySelectorAll('[data-label]').forEach(e => { WORDS.en[e.dataset.label] = e.getAttribute('aria-label'); });
+const words = k => WORDS[lang][k];
+const T = (k, o) => words(k).replace(/\{(\w+)\}/g, (m, n) => o && n in o ? o[n] : m);
+
+/* On phones, long parts start closed. A name (.tap) or a button (.more-btn) opens the [data-fold] around it.
+   A few pieces also move into the closed part they belong to; wider screens put them back. */
+const homes = [...document.querySelectorAll('[data-move]')].map(e => { const mark = document.createComment(''); e.before(mark); return [e, mark]; });
+function folds() {
+  const on = phone.matches;
+  homes.forEach(([e, mark]) => { const to = on ? $(e.dataset.move) : mark.parentNode; if (e.parentNode !== to) on ? to.append(e) : mark.after(e); });
+  document.querySelectorAll('.tap').forEach(t => {
+    if (!on) return ['role', 'tabindex', 'aria-expanded'].forEach(a => t.removeAttribute(a));
+    t.setAttribute('role', 'button'); t.tabIndex = 0; t.setAttribute('aria-expanded', t.closest('[data-fold]').classList.contains('open'));
+  });
+  document.querySelectorAll('.more-btn').forEach(b => { const open = b.closest('[data-fold]').classList.contains('open'); b.setAttribute('aria-expanded', open); b.textContent = words(open ? b.dataset.less : b.dataset.more); });
+}
+function unfold(box, open, by) {
+  const top = by && by.getBoundingClientRect().top;
+  if (open && box.dataset.fold) document.querySelectorAll(`[data-fold="${box.dataset.fold}"]`).forEach(o => o.classList.remove('open'));      // one door at a time
+  box.classList.toggle('open', open); folds();
+  if (by && (!open || box.dataset.fold)) scrollBy({top: by.getBoundingClientRect().top - top, behavior: 'instant'});      // what was tapped stays under the finger
+}
+const press = t => { const box = t.closest('[data-fold]'); unfold(box, !box.classList.contains('open'), t); };
+// An address such as #dell opens whatever hides that gift, then goes to it.
+function reveal(id, jump) {
+  const e = id && $(id);
+  if (!e) return;
+  for (let f = e.closest('[data-fold]'); f; f = f.parentElement.closest('[data-fold]')) unfold(f, true);
+  for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  if (jump) e.scrollIntoView({block: 'start', behavior: 'instant'});
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('.tap[role],.more-btn'), a = e.target.closest('a[href^="#"]');
+  if (t) press(t); else if (a) reveal(a.hash.slice(1));
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.tap[role]')) { e.preventDefault(); press(e.target); } });
+phone.addEventListener('change', () => render());
+
+/* Menu */
+const menu = open => { $('header').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); $('menu').textContent = words(open ? 'js.close' : 'js.menu'); };
+$('menu').addEventListener('click', () => menu(!$('header').classList.contains('open')));
+$('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('header').classList.contains('open')) { menu(false); $('menu').focus(); } });
+
+function render() {
+  $('menu').textContent = words($('header').classList.contains('open') ? 'js.close' : 'js.menu');
+  draws.forEach(f => f()); folds();
+}
+
+/* Language. Nothing is stored: Spanish travels in the address (?lang=es), so it follows the reader from page to page and in shared links. */
+function speak(to) {
+  lang = to;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => {
+    const open = [...e.querySelectorAll('details')].map(d => d.open), wide = [...e.querySelectorAll('[data-fold]')].map(f => f.classList.contains('open'));
+    e.innerHTML = words(e.dataset.t);
+    e.querySelectorAll('details').forEach((d, i) => { d.open = open[i]; });
+    e.querySelectorAll('[data-fold]').forEach((f, i) => f.classList.toggle('open', wide[i]));
+  });
+  document.querySelectorAll('[data-label]').forEach(e => e.setAttribute('aria-label', words(e.dataset.label)));
+  document.querySelectorAll('[data-lang]').forEach(o => o.setAttribute('aria-pressed', o.dataset.lang === lang));
+  document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^(#|\w+:)/.test(h)) return;
+    const [, page, id] = h.match(/^([^?#]*)(?:\?[^#]*)?(#.*)?$/);
+    a.setAttribute('href', page + (lang === 'es' ? '?lang=es' : '') + (id || ''));
+  });
+  const here = new URL(location.href);
+  if (lang === 'es') here.searchParams.set('lang', 'es'); else here.searchParams.delete('lang');
+  if (here.href !== location.href) history.replaceState(null, '', here.href);
+  document.title = words(D.page + '.title'); document.querySelector('meta[name=description]').content = words(D.page + '.desc');
+  if ($('live')) $('live').textContent = '';
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { speak(b.dataset.lang); render(); }));
+
+/* On paper every answer is open */
+let closed = [];
+addEventListener('beforeprint', () => { closed = [...document.querySelectorAll('details:not([open])')]; closed.forEach(d => { d.open = true; }); });
+addEventListener('afterprint', () => closed.forEach(d => { d.open = false; }));
+
+/* The compounding lesson: real history, on its own fixed scale. Nothing here touches the tracker. */
+const L = D.lesson, dollars = v => (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-US');
+const picked = n => document.querySelector(`#lesson input[name=${n}]:checked`).value;
+function learn() {
+  const who = picked('period'), kind = picked('money'), n = +$('lessonYear').value, once = kind === 'once', trio = L.trio[who], max = L.top[kind];
+  const at = i => { const v = once ? trio.once[i][0] : trio.plus[i], put = 1000 + (once ? 0 : L.gift * i); return {v, put, a: Math.min(v, put), b: once ? trio.once[i][1] : Math.max(0, v - put), c: once ? trio.once[i][2] : 0}; };
+  const p = at(n), end = at(18), lost = p.put - p.v;
+  document.querySelectorAll('#lesson input[name=period]').forEach(e => { const t = L.trio[e.value]; e.nextElementSibling.lastElementChild.textContent = dollars(once ? t.once[18][0] : t.plus[18]); });
+  $('lessonTotal').textContent = dollars(p.v);
+  $('lessonNow').textContent = T(n === 1 ? 'js.l.now1' : 'js.l.now', {name: words('l.' + who), a: trio.a, b: trio.b, n});
+  $('lessonYear').setAttribute('aria-valuetext', T('js.l.aria', {n, v: dollars(p.v)}));
+  $('bars').innerHTML = Array.from({length: 18}, (_, i) => {
+    const q = at(i + 1), h = v => `${(v / max * 100).toFixed(2)}%`;
+    return `<i class="${i < n ? '' : 'later'}">${['a', 'b', 'c'].map(k => q[k] > 0 ? `<u class="${k}" style="height:${h(q[k])}"></u>` : '').join('')}${q.v < q.put ? `<s style="bottom:${h(q.put)}"></s>` : ''}</i>`;
+  }).join('');
+  const row = (k, name, v) => `<li><i class="${k}"></i>${name}<b>${dollars(v)}</b></li>`;
+  $('lessonParts').innerHTML = lost > 0 ? row('a', words('js.l.left'), p.v) + row('', words('js.l.lost'), lost)
+    : row('a', words('js.l.put'), p.put) + (once ? row('b', words('js.l.onPut'), p.b) + row('c', words('js.l.onGrowth'), p.c) : row('b', words('js.l.growth'), p.b));
+  $('lessonNote').textContent = T('js.l.' + who + (once || who === 'strong' ? '' : 'Plus'), {n: L.n, half: (L.n - 1) / 2, put: dollars(end.put), end: dollars(end.v)}) + (phone.matches && once && who === 'poor' ? ' ' + words('js.l.barely') : '');
+  $('lessonScale').textContent = T('js.l.scale', {v: dollars(max)}) + ($('bars').querySelector('s') ? ' ' + words('js.l.dots') : '');
+}
+$('lesson').addEventListener('input', e => {
+  if (e.target.type === 'radio') { $('lessonYear').value = 18; learn(); $('lessonLive').textContent = `${$('lessonNow').textContent} ${$('lessonTotal').textContent}. ${$('lessonNote').textContent}`; }
+  else learn();
+});
+draws.push(learn);
+
+/* Start: the language first, then the drawing, then the part the address points to. */
+if (new URL(location.href).searchParams.get('lang') === 'es') speak('es');
+render();
+if (location.hash) reveal(location.hash.slice(1), true);
+addEventListener('hashchange', () => reveal(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>
